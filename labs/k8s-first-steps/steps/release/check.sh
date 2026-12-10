@@ -1,0 +1,40 @@
+cd "$LAB_DIR"
+fail() { echo "✗ $1"; exit 1; }
+# ready NS DEPLOY: waits up to 60s for a Deployment to roll out, but fails at once, with the
+# reason, when its pods are stuck in a state that won't fix itself.
+ready() {
+  ns=$1; dep=$2; i=0
+  while [ $i -lt 30 ]; do
+    if kubectl -n "$ns" rollout status deploy/"$dep" --timeout=1s >/dev/null 2>&1; then return 0; fi
+    pods=$(kubectl -n "$ns" get pods -l app="$dep" -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.status.containerStatuses[0].state.waiting.reason}{" "}{.status.initContainerStatuses[0].state.waiting.reason}{" "}{.status.containerStatuses[0].lastState.terminated.reason}{" "}{.status.conditions[?(@.type=="PodScheduled")].reason}{"\n"}{end}' 2>/dev/null)
+    stuck=$(echo "$pods" | grep -E 'ImagePullBackOff|ErrImagePull|InvalidImageName|CrashLoopBackOff|CreateContainerConfigError|OOMKilled|Unschedulable' | head -1)
+    if [ -n "$stuck" ] && [ $i -ge 3 ]; then
+      echo "✗ deploy/$dep isn't ready: pod $(echo $stuck)"
+      return 1
+    fi
+    if [ -z "$pods" ] && [ $i -ge 5 ]; then
+      why=$(kubectl -n "$ns" get events --field-selector reason=FailedCreate -o jsonpath='{.items[-1:].message}' 2>/dev/null)
+      echo "✗ deploy/$dep has no pods at all. ${why:+The ReplicaSet says: $why}"
+      return 1
+    fi
+    unready=$(kubectl -n "$ns" get pods -l app="$dep" -o jsonpath='{range .items[*]}{.status.phase}{" "}{.status.containerStatuses[0].ready}{"\n"}{end}' 2>/dev/null | grep -c '^Running false')
+    if [ "$unready" -gt 0 ] && [ $i -ge 12 ]; then
+      echo "✗ deploy/$dep isn't ready: $unready pod(s) are Running but not Ready."
+      return 1
+    fi
+    i=$((i + 1)); sleep 2
+  done
+  echo "✗ deploy/$dep didn't become ready within a minute:"
+  kubectl -n "$ns" get pods -l app="$dep" --no-headers 2>&1 | head -5
+  return 1
+}
+versions() {
+  for p in $(kubectl -n shop get pods -l app=web --field-selector=status.phase=Running -o name); do
+    kubectl -n shop exec "$p" -- wget -qO- -T 2 localhost:8080/version.json 2>/dev/null | sed -n 's/.*"version": "\([^"]*\)".*/\1/p'
+  done | sort | uniq -c | tr -s ' ' | tr '\n' ';'
+}
+grep -q '"2.0"' k8s/web.yaml || fail "k8s/web.yaml doesn't set VERSION to 2.0."
+ready shop web || exit 1
+v=$(versions)
+[ "$v" = " 3 2.0;" ] || fail "The running pods serve: ${v:-nothing}. All 3 should serve 2.0."
+echo "✓ All 3 pods run version 2.0."

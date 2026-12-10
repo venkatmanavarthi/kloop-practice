@@ -6,6 +6,7 @@
   "summary": "A three-service app on Docker Compose: start order versus readiness, where variables really come from, bind mounts that hide the image, and scaling a service.",
   "level": "intermediate",
   "minutes": 40,
+  "order": 3,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",

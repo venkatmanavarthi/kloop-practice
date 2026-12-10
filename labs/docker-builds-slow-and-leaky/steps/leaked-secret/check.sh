@@ -14,12 +14,12 @@ runs "Hello from the shop"
 if ! docker run --rm shop:latest sh -c 'test -s /opt/deps/installed.txt' 2>/dev/null; then
   echo "✗ /opt/deps/installed.txt is missing: did the dependency install still get its token?"; exit 1
 fi
-leaks=$(docker save shop:latest | grep -a -c 'rgt_live_9f2c7e41d0a8' || true)
+leaks=$(docker save shop:latest | grep -a -c 'lab-registry-token-9f2c7e' || true)
 if [ "$leaks" != 0 ]; then
   echo "✗ The token is still inside the image ($leaks matches in docker save)."
   exit 1
 fi
-if docker history --no-trunc shop:latest | grep -q 'rgt_live_9f2c7e41d0a8'; then
+if docker history --no-trunc shop:latest | grep -q 'lab-registry-token-9f2c7e'; then
   echo "✗ The token shows up in the image history (a build arg or ENV?)."; exit 1
 fi
 echo "✓ The dependencies install with the token, and the image holds no trace of it."

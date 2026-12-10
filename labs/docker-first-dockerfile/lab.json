@@ -1,0 +1,71 @@
+{
+  "id": "docker-first-dockerfile",
+  "version": 1,
+  "track": "docker",
+  "title": "Your first Dockerfile",
+  "order": 2,
+  "summary": "Build an image for a small website and get its container running: COPY paths, foreground processes, container ports, and image tags.",
+  "level": "beginner",
+  "minutes": 20,
+  "image": "docker:27-dind",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 1024,
+  "pidsLimit": 1024,
+  "open": [
+    "Dockerfile"
+  ],
+  "steps": [
+    {
+      "id": "copy",
+      "title": "The build fails",
+      "open": [
+        "Dockerfile"
+      ],
+      "hints": [
+        "The error says `\"/site\": not found`.",
+        "The website is in `public/`.",
+        "Change the line to `COPY public/ /www/`."
+      ]
+    },
+    {
+      "id": "foreground",
+      "title": "The container exits at once",
+      "open": [
+        "Dockerfile"
+      ],
+      "hints": [
+        "`docker ps -a` shows `Exited (0)`: the main process finished normally.",
+        "Without `-f`, `httpd` starts in the background and returns.",
+        "Use `CMD [\"httpd\", \"-f\", \"-p\", \"80\", \"-h\", \"/www\"]`."
+      ]
+    },
+    {
+      "id": "port",
+      "title": "Published, but refused",
+      "open": [
+        "Dockerfile",
+        "run.sh"
+      ],
+      "hints": [
+        "The server listens on 8080 inside the container; `-p 8080:80` sends traffic to 80.",
+        "Change one side so they match.",
+        "Put `-p 80` back in the `CMD` (or change `run.sh` to `-p 8080:8080`)."
+      ]
+    },
+    {
+      "id": "tags",
+      "title": "Unable to find image",
+      "open": [
+        "build.sh",
+        "run.sh"
+      ],
+      "hints": [
+        "`docker images shop` shows only `latest`.",
+        "`run.sh` runs `shop:v2`; `build.sh` tags `shop:latest`.",
+        "Build with `docker build -t shop:v2 .`."
+      ]
+    }
+  ]
+}

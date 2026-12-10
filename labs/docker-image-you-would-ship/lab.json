@@ -6,6 +6,7 @@
   "summary": "Take a container image from \"works on my machine\" to production-ready: the build context, image size, PID 1 and signals, and running as non-root.",
   "level": "intermediate",
   "minutes": 40,
+  "order": 1,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",

@@ -7,5 +7,5 @@
 ## Your task
 
 1. `time wget -qO- localhost:8080/cgi-bin/report`.
-2. `docker stats --no-stream api` while a request runs, and `docker inspect -f '{{.HostConfig.NanoCpus}}' api`. The container's own `cat /sys/fs/cgroup/cpu.stat` shows `nr_throttled`.
+2. `docker stats --no-stream api` while a request runs, and `docker inspect -f '{{.HostConfig.NanoCpus}}' api`. `docker exec api cat /sys/fs/cgroup/cpu.stat` shows how often it was throttled (`nr_throttled`).
 3. Fix `run.sh` so a report takes well under a second. Keep a CPU limit.

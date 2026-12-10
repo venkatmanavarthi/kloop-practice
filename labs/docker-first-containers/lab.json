@@ -1,0 +1,71 @@
+{
+  "id": "docker-first-containers",
+  "version": 1,
+  "track": "docker",
+  "title": "Your first containers",
+  "order": 1,
+  "summary": "Run a web server in a container and make it work: publish its port, read its logs, mount a folder into it, and replace it cleanly.",
+  "level": "beginner",
+  "minutes": 20,
+  "image": "docker:27-dind",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 1024,
+  "pidsLimit": 1024,
+  "open": [
+    "run.sh"
+  ],
+  "steps": [
+    {
+      "id": "ports",
+      "title": "Running, but nobody can reach it",
+      "open": [
+        "run.sh"
+      ],
+      "hints": [
+        "`docker ps` shows `80/tcp` with no `->`: nothing on the host leads to it.",
+        "Publish the port with `-p <host-port>:<container-port>`.",
+        "Add `-p 8080:80` to the `docker run` line, then `./run.sh`."
+      ]
+    },
+    {
+      "id": "logs",
+      "title": "It stops straight away",
+      "open": [
+        "run.sh",
+        "web/start.sh"
+      ],
+      "hints": [
+        "`docker logs web` says `SHOP_NAME is not set`.",
+        "Pass environment variables with `-e NAME=value`.",
+        "Add `-e SHOP_NAME=\"Corner Shop\"` to the `docker run` line."
+      ]
+    },
+    {
+      "id": "bind-mount",
+      "title": "Today's specials",
+      "open": [
+        "run.sh",
+        "specials/today.html"
+      ],
+      "hints": [
+        "The server serves `/www`, so `/www/specials/today.html` is served at `/specials/today.html`.",
+        "Mount the host folder at `/www/specials`.",
+        "Add `-v \"$PWD/specials:/www/specials:ro\"` to the `docker run` line."
+      ]
+    },
+    {
+      "id": "names",
+      "title": "The name is already in use",
+      "open": [
+        "run.sh"
+      ],
+      "hints": [
+        "The old `web` container still exists, so its name is taken.",
+        "Remove the old container before starting the new one.",
+        "Add `docker rm -f web >/dev/null 2>&1` before the `docker run` line."
+      ]
+    }
+  ]
+}

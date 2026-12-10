@@ -6,6 +6,7 @@
   "summary": "Make a C service build fast and ship clean: layer cache order, cache-busting build args, multi-stage builds, and a registry token leaked into the image.",
   "level": "advanced",
   "minutes": 50,
+  "order": 1,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",

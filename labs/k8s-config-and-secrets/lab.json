@@ -6,6 +6,7 @@
   "summary": "How settings really reach a pod: base64 and invisible bytes, environment read once at start, Secrets bound to a namespace, and envFrom key names.",
   "level": "intermediate",
   "minutes": 35,
+  "order": 3,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

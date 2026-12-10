@@ -6,6 +6,7 @@
   "summary": "The four concurrency bugs every Go service meets: a data race, leaked goroutines, a context nobody honours, and a WaitGroup that stops waiting too soon.",
   "level": "intermediate",
   "minutes": 40,
+  "order": 1,
   "image": "golang:1.24-bookworm",
   "workdir": "/lab",
   "shell": "bash",

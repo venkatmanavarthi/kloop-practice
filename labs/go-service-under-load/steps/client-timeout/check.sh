@@ -24,13 +24,18 @@ func TestCheckGivesUpOnHungUpstream(t *testing.T) {
 	defer s.Close()
 	defer close(release)
 	UpstreamURL = s.URL
-	start := time.Now()
-	_, err := FetchPrice("apple")
-	if took := time.Since(start); took > 4*time.Second {
-		t.Fatalf("FetchPrice waited %v for a pricing service that never answers", took.Round(time.Second))
-	}
-	if err == nil {
-		t.Fatal("FetchPrice returned no error when the pricing service never answered")
+	done := make(chan error, 1)
+	go func() {
+		_, err := FetchPrice("apple")
+		done <- err
+	}()
+	select {
+	case err := <-done:
+		if err == nil {
+			t.Fatal("FetchPrice returned no error when the pricing service never answered")
+		}
+	case <-time.After(4 * time.Second):
+		t.Fatal("FetchPrice was still waiting after 4s for a pricing service that never answers")
 	}
 }
 EOF

@@ -6,6 +6,7 @@
   "summary": "Production hardening for a Go HTTP service: server timeouts, connection reuse, client timeouts, and graceful shutdown on SIGTERM.",
   "level": "advanced",
   "minutes": 40,
+  "order": 1,
   "image": "golang:1.24-bookworm",
   "workdir": "/lab",
   "shell": "bash",

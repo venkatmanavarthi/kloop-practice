@@ -6,6 +6,7 @@
   "summary": "Why fresh installs break: version conflicts pip can't resolve, an unpinned dependency's new major version, and an import nobody declared.",
   "level": "intermediate",
   "minutes": 25,
+  "order": 1,
   "image": "python:3.12-slim",
   "workdir": "/lab",
   "shell": "bash",

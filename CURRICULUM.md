@@ -12,12 +12,14 @@ Every lab is built the same way:
 - **Checks prove behaviour.** Checks run the system and reject shortcuts (deleting the deny-all,
   `STOPSIGNAL SIGKILL`, hard-coding an IP).
 
-Every lab below is written and verified against a real environment.
+Every lab below is written and verified against a real environment. Each track runs from beginner to advanced, in the order listed; the app shows them in that order (`level`, then `order` in `lab.json`).
 
 ## Docker
 
 | Lab | Level | Covers |
 | --- | --- | --- |
+| Your first containers | Beginner | `docker run`, publishing ports, logs and env vars, bind mounts, container names |
+| Your first Dockerfile | Beginner | `COPY` and the build context, foreground processes, container ports, image tags |
 | An image you'd ship | Intermediate | build context and `.dockerignore`, image size, PID 1 and signals, non-root users |
 | Containers that won't stay up | Intermediate | listen addresses and published ports, restart loops, user-defined networks and DNS, volumes |
 | Compose that half works | Intermediate | `depends_on` vs readiness and healthchecks, variable precedence, bind mounts that hide the image, scaling |
@@ -29,6 +31,7 @@ Every lab below is written and verified against a real environment.
 
 | Lab | Level | Covers |
 | --- | --- | --- |
+| First steps with kubectl | Beginner | namespaces, scaling from YAML, a rolling release, Services, unmanaged pods |
 | Pods that won't run | Intermediate | ImagePullBackOff, CrashLoopBackOff, Pending and requests, readiness probes |
 | Rollouts that go wrong | Intermediate | liveness vs startup probes, zero-downtime rolling updates and preStop, rollback |
 | Config and Secrets | Intermediate | base64 and invisible bytes, env read once at start, namespace-bound Secrets, envFrom names |

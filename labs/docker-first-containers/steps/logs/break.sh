@@ -1,0 +1,11 @@
+set -e
+cd "$LAB_DIR"
+cat > run.sh <<'EOF'
+#!/bin/sh
+# Starts the shop's web container. Edit it, then run ./run.sh again.
+cd "$(dirname "$0")"
+docker rm -f web >/dev/null 2>&1
+docker run -d --name web -p 8080:80 shop-web
+EOF
+chmod +x run.sh
+./run.sh >/dev/null 2>&1 || true

@@ -5,4 +5,4 @@ metadata:
   name: payments-key
   namespace: payments
 stringData:
-  key: "pk_test_51Hx9shop"
+  key: "payments-lab-key-not-real"

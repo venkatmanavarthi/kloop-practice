@@ -6,6 +6,7 @@
   "summary": "RBAC on a real cluster: a CI ServiceAccount that can't deploy, a binding to the wrong subject, a monitoring agent with cluster-admin, and access to exactly one Secret.",
   "level": "advanced",
   "minutes": 40,
+  "order": 3,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

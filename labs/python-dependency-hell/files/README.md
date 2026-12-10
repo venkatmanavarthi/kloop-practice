@@ -9,6 +9,5 @@ pip is already configured to use it).
     python app.py
     pip list
     pip show textfmt                            # what a package requires
-    pip index versions textfmt                  # (pip may call this experimental)
 
 CI always installs into a **fresh** virtualenv. The checks do the same.

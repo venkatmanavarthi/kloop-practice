@@ -6,6 +6,7 @@
   "summary": "A small shop's tests pass locally but fail in CI. Fix a path that depends on where you run from, state that leaks between tests, and money stored as floats.",
   "level": "beginner",
   "minutes": 20,
+  "order": 2,
   "image": "python:3.12-slim",
   "workdir": "/lab",
   "shell": "bash",

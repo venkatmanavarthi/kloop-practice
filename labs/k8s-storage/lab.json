@@ -6,6 +6,7 @@
   "summary": "Data that outlives its pods: emptyDir versus PersistentVolumeClaims, a claim stuck Pending on a missing StorageClass, and a StatefulSet with a disk and a stable name per replica.",
   "level": "advanced",
   "minutes": 45,
+  "order": 2,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

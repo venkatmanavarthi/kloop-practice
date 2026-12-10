@@ -6,6 +6,7 @@
   "summary": "A two-container shop misbehaves at runtime. Fix a port nobody can reach, a restart loop, containers that can't find each other, and data lost on every deploy.",
   "level": "intermediate",
   "minutes": 40,
+  "order": 2,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",

@@ -6,5 +6,5 @@ A process that doesn't handle `SIGTERM` is killed immediately. `http.Server.Shut
 
 ## Your task
 
-1. `go run . &`, then `curl localhost:8080/report & sleep 0.3; kill %1`. What does curl get?
+1. `go build -o gateway . && ./gateway &`, then `curl localhost:8080/report & sleep 0.3; kill %1`. What does curl get? (Build and run the binary: `go run` doesn't pass `SIGTERM` on to the program.)
 2. Change `main.go` to shut down gracefully on `SIGTERM`: finish requests in flight, then exit.

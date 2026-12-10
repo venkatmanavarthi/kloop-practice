@@ -6,6 +6,7 @@
   "summary": "Why an asyncio service is slow or stuck: a blocking call in the event loop, awaits run one by one, fire-and-forget tasks, and a retry loop that swallows cancellation.",
   "level": "advanced",
   "minutes": 30,
+  "order": 1,
   "image": "python:3.12-slim",
   "workdir": "/lab",
   "shell": "bash",

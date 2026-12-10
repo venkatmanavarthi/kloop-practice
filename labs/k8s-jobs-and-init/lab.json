@@ -6,6 +6,7 @@
   "summary": "Work that runs to completion: init containers that wait forever, a failed Job you can't edit, parallelism against a deadline, and running a CronJob on demand.",
   "level": "intermediate",
   "minutes": 35,
+  "order": 4,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

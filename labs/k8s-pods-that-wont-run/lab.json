@@ -6,6 +6,7 @@
   "summary": "A small shop on a real Kubernetes cluster. Work through the four classic failures: ImagePullBackOff, CrashLoopBackOff, Pending, and a pod that never becomes Ready.",
   "level": "intermediate",
   "minutes": 45,
+  "order": 1,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

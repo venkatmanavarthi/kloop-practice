@@ -6,6 +6,7 @@
   "summary": "Containers against their limits: OOM kills and exit code 137, CPU throttling, logs that fill the disk, and cleaning up without deleting data.",
   "level": "advanced",
   "minutes": 40,
+  "order": 2,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",

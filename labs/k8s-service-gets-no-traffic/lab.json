@@ -6,6 +6,7 @@
   "summary": "A storefront can't reach its catalog API across namespaces. Fix a selector, a targetPort, DNS between namespaces with stale config, and a zero-trust NetworkPolicy.",
   "level": "advanced",
   "minutes": 50,
+  "order": 1,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

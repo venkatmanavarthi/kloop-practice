@@ -1,0 +1,66 @@
+{
+  "id": "k8s-first-steps",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "First steps with kubectl",
+  "order": 1,
+  "summary": "Find your way around a real cluster: namespaces, scaling a Deployment from its YAML, a rolling release, a Service, and pods nobody manages.",
+  "level": "beginner",
+  "minutes": 30,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/web.yaml"
+  ],
+  "steps": [
+    {
+      "id": "scale",
+      "title": "Three copies for the sale",
+      "open": [
+        "k8s/web.yaml"
+      ],
+      "hints": [
+        "The shop lives in the `shop` namespace: `kubectl get pods -n shop`.",
+        "The number of copies is `replicas:` in `k8s/web.yaml`.",
+        "Set `replicas: 3`, then `kubectl apply -f k8s/web.yaml`."
+      ]
+    },
+    {
+      "id": "release",
+      "title": "Release version 2.0",
+      "open": [
+        "k8s/web.yaml"
+      ],
+      "hints": [
+        "The version is the `VERSION` value under `env:`.",
+        "Change it, then apply the file. `kubectl -n shop rollout status deploy/web` waits for the rollout.",
+        "Set `value: \"2.0\"` for `VERSION` and `kubectl apply -f k8s/web.yaml`."
+      ]
+    },
+    {
+      "id": "service",
+      "title": "One address for three pods",
+      "open": [
+        "k8s/web.yaml"
+      ],
+      "hints": [
+        "The pods are labelled `app: web` and listen on 8080.",
+        "A Service needs `metadata: {name: web, namespace: shop}`, a `selector`, and `ports`.",
+        "Write `spec: {selector: {app: web}, ports: [{port: 80, targetPort: 8080}]}` in `k8s/web-service.yaml` (with `apiVersion: v1`, `kind: Service`), then apply it."
+      ]
+    },
+    {
+      "id": "bare-pod",
+      "title": "The pod nobody manages",
+      "hints": [
+        "`kubectl get pods -n shop` shows a pod called `web-debug` without a random suffix.",
+        "It has no `ownerReferences`: no Deployment manages it.",
+        "`kubectl -n shop delete pod web-debug`."
+      ]
+    }
+  ]
+}

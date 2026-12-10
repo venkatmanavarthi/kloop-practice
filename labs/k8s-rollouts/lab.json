@@ -6,6 +6,7 @@
   "summary": "Deploying without breaking things: liveness probes that kill starting pods, deploys that drop traffic, and rolling back a bad release for real.",
   "level": "intermediate",
   "minutes": 40,
+  "order": 2,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

@@ -31,5 +31,5 @@ ready() {
 served() { kubectl -n shop exec deploy/api -- wget -qO- -T 3 localhost:8080/config.json 2>/dev/null; }
 ready shop api || exit 1
 key=$(kubectl -n shop exec deploy/api -- printenv PAYMENTS_KEY 2>/dev/null)
-[ "$key" = "pk_test_51Hx9shop" ] || fail "The api runs, but PAYMENTS_KEY is \"$key\", not the payments team's key."
+[ "$key" = "payments-lab-key-not-real" ] || fail "The api runs, but PAYMENTS_KEY is \"$key\", not the payments team's key."
 echo "✓ The api has the payments key, from a Secret in its own namespace."

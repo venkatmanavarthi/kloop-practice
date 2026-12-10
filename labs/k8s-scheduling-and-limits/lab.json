@@ -6,6 +6,7 @@
   "summary": "Where pods run and what they may use: OOMKilled containers, a ResourceQuota that silently blocks pods, taints and tolerations, and node selectors.",
   "level": "advanced",
   "minutes": 40,
+  "order": 4,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
   "shell": "sh",

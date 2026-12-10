@@ -6,6 +6,7 @@
   "summary": "Bring a container up to a production security policy without breaking it: read-only root, minimal capabilities, secrets as files, and admin ports off the network.",
   "level": "advanced",
   "minutes": 35,
+  "order": 3,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",

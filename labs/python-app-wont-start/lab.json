@@ -6,11 +6,15 @@
   "summary": "A small Python service refuses to run. Fix its virtualenv, a module that hides the standard library, and a start script that came from Windows.",
   "level": "beginner",
   "minutes": 20,
+  "order": 1,
   "image": "python:3.12-slim",
   "workdir": "/lab",
   "shell": "bash",
   "memoryMb": 512,
-  "open": ["app.py", "run.sh"],
+  "open": [
+    "app.py",
+    "run.sh"
+  ],
   "steps": [
     {
       "id": "broken-venv",
@@ -24,7 +28,9 @@
     {
       "id": "shadowed-module",
       "title": "json has no attribute dumps",
-      "open": ["app.py"],
+      "open": [
+        "app.py"
+      ],
       "hints": [
         "The error says the `json` module has no `dumps`. The real `json` definitely does, so which `json` did Python import?",
         "Ask Python directly: `.venv/bin/python -c 'import json; print(json.__file__)'`, run from the project folder.",
@@ -34,7 +40,9 @@
     {
       "id": "run-script",
       "title": "A start script from Windows",
-      "open": ["run.sh"],
+      "open": [
+        "run.sh"
+      ],
       "hints": [
         "There are two problems here. Fix the first error, then run it again.",
         "`ls -l run.sh` shows the file's permissions. What does a script need before `./run.sh` can run it?",

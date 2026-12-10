@@ -6,6 +6,7 @@
   "summary": "A small Go service stops building after a rename, deadlocks once it goes concurrent, and its report test fails at random. Fix all three.",
   "level": "beginner",
   "minutes": 25,
+  "order": 1,
   "image": "golang:1.24-bookworm",
   "workdir": "/lab",
   "shell": "bash",
