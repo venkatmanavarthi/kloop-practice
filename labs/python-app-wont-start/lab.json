@@ -1,11 +1,11 @@
 {
   "id": "python-app-wont-start",
-  "version": 1,
+  "version": 2,
   "track": "python",
   "title": "The app that won't start",
   "summary": "A small Python service refuses to run. Fix its virtualenv, a module that hides the standard library, and a start script that came from Windows.",
   "level": "beginner",
-  "minutes": 20,
+  "minutes": 35,
   "order": 1,
   "image": "python:3.12-slim",
   "workdir": "/lab",
@@ -17,12 +17,33 @@
   ],
   "steps": [
     {
+      "id": "venvs",
+      "title": "Virtual environments",
+      "kind": "learn",
+      "hints": [
+        "`python3 -m venv <folder>`.",
+        "Run it in the lab folder.",
+        "`python3 -m venv demo-venv`."
+      ]
+    },
+    {
       "id": "broken-venv",
       "title": "The virtualenv points nowhere",
       "hints": [
         "Run `./run.sh` and read the error carefully. Which file does it say doesn't exist?",
         "`ls -l .venv/bin/` shows where each `python` entry really points.",
         "A virtualenv can't be moved or copied between machines. It's cheaper to rebuild one than to repair it."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "import-path",
+      "title": "Where imports come from",
+      "kind": "learn",
+      "hints": [
+        "Every module has a `__file__`.",
+        "`python3 -c \"import json; print(json.__file__)\"`.",
+        "Redirect it into `notes/json-path.txt`."
       ]
     },
     {
@@ -35,6 +56,20 @@
         "The error says the `json` module has no `dumps`. The real `json` definitely does, so which `json` did Python import?",
         "Ask Python directly: `.venv/bin/python -c 'import json; print(json.__file__)'`, run from the project folder.",
         "The folder holding the script you run comes first on `sys.path`, ahead of the standard library."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "scripts",
+      "title": "Running a script",
+      "kind": "learn",
+      "hints": [
+        "First line: `#!/usr/bin/env bash`.",
+        "Then `echo hello`.",
+        "`chmod +x hello.sh`."
+      ],
+      "open": [
+        "hello.sh"
       ]
     },
     {
@@ -47,7 +82,8 @@
         "There are two problems here. Fix the first error, then run it again.",
         "`ls -l run.sh` shows the file's permissions. What does a script need before `./run.sh` can run it?",
         "`cat -A run.sh` shows hidden characters. What's at the end of every line?"
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

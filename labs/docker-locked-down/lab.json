@@ -1,11 +1,11 @@
 {
   "id": "docker-locked-down",
-  "version": 1,
+  "version": 2,
   "track": "docker",
   "title": "Locked down",
   "summary": "Bring a container up to a production security policy without breaking it: read-only root, minimal capabilities, secrets as files, and admin ports off the network.",
   "level": "advanced",
-  "minutes": 35,
+  "minutes": 50,
   "order": 3,
   "image": "docker:27-dind",
   "workdir": "/lab",
@@ -19,6 +19,16 @@
   ],
   "steps": [
     {
+      "id": "read-only-basics",
+      "title": "A read-only container",
+      "kind": "learn",
+      "hints": [
+        "`--read-only` plus `--tmpfs /work`.",
+        "The command can create the file, then keep running: `sh -c \"touch /work/ok && sleep 3600\"`.",
+        "`docker run -d --name scratchpad --read-only --tmpfs /work busybox:1.36 sh -c \"touch /work/ok && sleep 3600\"`."
+      ]
+    },
+    {
       "id": "read-only",
       "title": "Read-only root",
       "open": [
@@ -29,6 +39,17 @@
         "The log says `Read-only file system` for the first path the entrypoint writes to.",
         "The entrypoint writes to `/var/cache/shop` and `/tmp`.",
         "Add `--tmpfs /tmp --tmpfs /var/cache/shop` next to `--read-only`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "capabilities-basics",
+      "title": "Capabilities",
+      "kind": "learn",
+      "hints": [
+        "`/proc/self/status` lists a process's capabilities.",
+        "`--cap-drop ALL`, and leave out `--rm`.",
+        "`docker run --name capcheck --cap-drop ALL busybox:1.36 grep CapEff /proc/self/status`."
       ]
     },
     {
@@ -42,7 +63,8 @@
         "`chown: Operation not permitted` is the `CHOWN` capability.",
         "Then `su: can't set groups`: switching user needs `SETGID`, and `SETUID`.",
         "`--cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID`. (Even better, long term: an image that starts as the app user and needs none.)"
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "secret",
@@ -54,6 +76,17 @@
         "Replace `-e DB_PASSWORD=…` entirely: an environment variable is what's being flagged.",
         "Bind-mount the file: `-v \"$PWD/secrets/db_password:/run/secrets/db_password:ro\"`.",
         "And tell the app where it is: `-e DB_PASSWORD_FILE=/run/secrets/db_password`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "bind-addresses",
+      "title": "Where a port is published",
+      "kind": "learn",
+      "hints": [
+        "`-p <address>:<host port>:<container port>`.",
+        "Serve something: `httpd -f -p 80 -h /etc`.",
+        "`docker run -d --name local-only -p 127.0.0.1:9100:80 busybox:1.36 httpd -f -p 80 -h /etc`."
       ]
     },
     {
@@ -66,7 +99,8 @@
         "`docker port shop` shows `9000/tcp -> 0.0.0.0:9000`: every interface.",
         "The host part of `-p` comes first: `-p <host-ip>:<host-port>:<container-port>`.",
         "Change it to `-p 127.0.0.1:9000:9000`."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

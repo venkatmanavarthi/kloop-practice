@@ -3,219 +3,255 @@
   "labs": [
     {
       "id": "docker-builds-slow-and-leaky",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "Builds that are slow and leaky",
       "path": "labs/docker-builds-slow-and-leaky.json",
-      "sha256": "32aa543363335e91d58e00ca7a9df8bba85fb1f6d155b4b5a568b9046f2968ef",
-      "size": 19498
+      "sha256": "b506483a94579c1b0b43da45403852542768b446f492546b8106aeb1a5ae1278",
+      "size": 25356
     },
     {
       "id": "docker-compose-half-works",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "Compose that half works",
       "path": "labs/docker-compose-half-works.json",
-      "sha256": "a0b38796ac4827b77349532f6e40a05d1e1fba16118eb71d13378860c69cdf09",
-      "size": 19877
+      "sha256": "5625ad4bf10310d18fbe3fb8275ab441a143c005e40293c988b9db4c641767e6",
+      "size": 25556
     },
     {
       "id": "docker-container-ate-the-host",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "The container that ate the host",
       "path": "labs/docker-container-ate-the-host.json",
-      "sha256": "79301a70ed80cc23d27bcb2f0d66e0cf1973a061f0a3b4ef86c83781654e0121",
-      "size": 17209
+      "sha256": "bcd66c7c973717c12fd11a2f595ad7941ba35cccc6cbcb03c71475175e9a29ff",
+      "size": 20569
     },
     {
       "id": "docker-containers-wont-stay-up",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "Containers that won't stay up",
       "path": "labs/docker-containers-wont-stay-up.json",
-      "sha256": "2a4ed048fa8af0808cbd79b2d6f95683a95e04da1f991b30a8ab18a298cbadf3",
-      "size": 17094
+      "sha256": "eee4bf608f211d145d8fb0ea6ca4cdd02da775e3a201044e32f0e666501c4188",
+      "size": 22424
     },
     {
       "id": "docker-first-containers",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "Your first containers",
       "path": "labs/docker-first-containers.json",
-      "sha256": "c181c03ac7727aa7f8949bf57d57d90e23e7ddf22b3a0872d9d3827d6bc18553",
-      "size": 11973
+      "sha256": "e40ef376012145ba798521ec323431107484916371c9e29e4902429c2469e87e",
+      "size": 16996
     },
     {
       "id": "docker-first-dockerfile",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "Your first Dockerfile",
       "path": "labs/docker-first-dockerfile.json",
-      "sha256": "b952c50f6cbe55609eff6380abc4cae966cda9a21e922606594ab9b0e7fbf38c",
-      "size": 12070
+      "sha256": "679b72c0c29b24c2045e2a57ad0474751e15f70f8be3fc8ecf1f786325ccd70f",
+      "size": 18674
     },
     {
       "id": "docker-image-you-would-ship",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "An image you'd ship",
       "path": "labs/docker-image-you-would-ship.json",
-      "sha256": "5afbbc85ff3eaabc986831e56dbc68a3756f0e7686a2f5acbe8fa5b99be4d104",
-      "size": 15512
+      "sha256": "798550c29e51cc9f43ad031961f0364682d3137c7451fe0e4efe2b19f523d482",
+      "size": 21858
     },
     {
       "id": "docker-locked-down",
-      "version": 1,
+      "version": 2,
       "track": "docker",
       "title": "Locked down",
       "path": "labs/docker-locked-down.json",
-      "sha256": "22e11e8d2d11131d667c216de18813412132ee343f556c1a4b91164080aefa67",
-      "size": 18172
+      "sha256": "00ad424614a3ea035b6a25efdfbefb24443347358566b9ebabc170ac2bb859f4",
+      "size": 23584
     },
     {
       "id": "go-concurrency-bugs",
-      "version": 1,
+      "version": 2,
       "track": "go",
       "title": "Races, leaks and lost deadlines",
       "path": "labs/go-concurrency-bugs.json",
-      "sha256": "04f164d8d3761bb56b8789396e7d28d0a88231b012ddeed0f2d4bcb86ca82975",
-      "size": 24688
+      "sha256": "1283056b014a813ec3acaa33d07553c67dabd8f63a7d7ca8d9a5a0494e8ff3bf",
+      "size": 29196
     },
     {
       "id": "go-inventory-wont-build",
-      "version": 1,
+      "version": 2,
       "track": "go",
       "title": "The inventory service won't build",
       "path": "labs/go-inventory-wont-build.json",
-      "sha256": "4c831aafe2a97aa598ec759456c7943698fbd5415241ba188dd2a2bb2b3419c1",
-      "size": 13092
+      "sha256": "fa464c2c337db1a206443b3d6aec663dc6ba105cec63594e12b4cd2efd7c79a1",
+      "size": 18898
     },
     {
       "id": "go-service-under-load",
-      "version": 1,
+      "version": 2,
       "track": "go",
       "title": "A service under load",
       "path": "labs/go-service-under-load.json",
-      "sha256": "a8f39ac1d015ba5e1ed183a1e925d8618f788f6501c2b55a8b207234bfaef899",
-      "size": 23372
+      "sha256": "7ee3a44223758013b0c12b33192bae2beb30963aa44b1192e7a40eb613513ea2",
+      "size": 25398
     },
     {
       "id": "k8s-config-and-secrets",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Config and Secrets",
       "path": "labs/k8s-config-and-secrets.json",
-      "sha256": "4ae00433a0dc5d7baf996608e0e9326572ad72429ba9386d2fea39241164525a",
-      "size": 26548
+      "sha256": "af37b9a8f01c4d9af3de4dde2feb760e0bd7ff3f8cc920b74f790ba8bb308fa8",
+      "size": 31218
     },
     {
       "id": "k8s-first-steps",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "First steps with kubectl",
       "path": "labs/k8s-first-steps.json",
-      "sha256": "5e463910ee49bba156bf8575799d193c8858030ba984c81786997cf08a5ea866",
-      "size": 26322
+      "sha256": "789b63a72fb0eda2192d9d7ad9ce536b95118b44bc662c2f49273c2e3b688602",
+      "size": 28555
     },
     {
       "id": "k8s-jobs-and-init",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Jobs, CronJobs and init containers",
       "path": "labs/k8s-jobs-and-init.json",
-      "sha256": "004fd6c737721bd36f85f80557f95ef5d865cb739d96cbb9d0c398e7c84caab6",
-      "size": 29228
+      "sha256": "a1f956f3341bc5465b1313e99fcf5d5f7e361eb794a7f3927efc5e01aa3e1e71",
+      "size": 35384
     },
     {
       "id": "k8s-pods-that-wont-run",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Pods that won't run",
       "path": "labs/k8s-pods-that-wont-run.json",
-      "sha256": "25a3ac5212524623de0de995dd442bf51b89ae08f5f7310ada90682399a233ae",
-      "size": 25963
+      "sha256": "12c45915214139643a054da4e6fcb9f5d8231502472ad2986a5ad9c1f2fe7802",
+      "size": 33617
     },
     {
       "id": "k8s-rollouts",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Rollouts that go wrong",
       "path": "labs/k8s-rollouts.json",
-      "sha256": "73fd9e0ae99027480ebc945b65099d0a4ea046a170dacda232169aff2e172b74",
-      "size": 32592
+      "sha256": "dceff79d9480f1d65b452e3ab0c6b294a25c7ed496115acb7a917d28e93aa495",
+      "size": 37050
     },
     {
       "id": "k8s-scheduling-and-limits",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Scheduling and limits",
       "path": "labs/k8s-scheduling-and-limits.json",
-      "sha256": "c896c896d38da3b584d871791066cebd6b5eda2bb30aed261b576cf7a5c4acbb",
-      "size": 24700
+      "sha256": "dcb75f805cd968824b1b6c6c8c0ba718196482b6b2e7265db05689bb9c5f2451",
+      "size": 28960
     },
     {
       "id": "k8s-service-gets-no-traffic",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "The Service that gets no traffic",
       "path": "labs/k8s-service-gets-no-traffic.json",
-      "sha256": "0bb2feddb85fa8a7d3e0082249786e10480a1024ee099a704ff7d6e9c961f5ee",
-      "size": 27660
+      "sha256": "6daba5c56efaaacb3e4e5cb31c547e1d8727ca8fd315b648c1433194e19e89ff",
+      "size": 31444
     },
     {
       "id": "k8s-storage",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Storage that keeps its data",
       "path": "labs/k8s-storage.json",
-      "sha256": "da54b55f81f86ba4cd73ebc1af0472acf215cbee1f4f69d3a696e08bf838fbbc",
-      "size": 26097
+      "sha256": "c246cd62325fdb4544bd5143eb811c32ab440e80c08d3658979c6b940aa25b54",
+      "size": 31866
     },
     {
       "id": "k8s-who-is-allowed",
-      "version": 1,
+      "version": 2,
       "track": "kubernetes",
       "title": "Who is allowed to do that",
       "path": "labs/k8s-who-is-allowed.json",
-      "sha256": "797c6b94920ec2ec527e6be31abe75f1335616150194127b71da947e0400f202",
-      "size": 32349
+      "sha256": "a8de6cadb0a3e0b6bf159a02cac7c2e7ad6d85dea66e7771cbe0128e5a74a629",
+      "size": 37207
+    },
+    {
+      "id": "linux-disks-and-networks",
+      "version": 1,
+      "track": "linux",
+      "title": "Disks and networks",
+      "path": "labs/linux-disks-and-networks.json",
+      "sha256": "4ac3713229b34524dd85facc1a6265b4160c31e28996719d4c9ac940a7f41e1d",
+      "size": 14108
+    },
+    {
+      "id": "linux-first-shell",
+      "version": 1,
+      "track": "linux",
+      "title": "First steps in the shell",
+      "path": "labs/linux-first-shell.json",
+      "sha256": "052eb9a16a384a18b037dd176d79756a166459557df561b86091b65839a5d06a",
+      "size": 67776
+    },
+    {
+      "id": "linux-processes-and-signals",
+      "version": 1,
+      "track": "linux",
+      "title": "Processes and signals",
+      "path": "labs/linux-processes-and-signals.json",
+      "sha256": "d32a444ad2ca7754fca312753be931ed9b3685badaf5b63cf6c89b0f855ef15d",
+      "size": 17614
+    },
+    {
+      "id": "linux-users-and-permissions",
+      "version": 1,
+      "track": "linux",
+      "title": "Users and permissions",
+      "path": "labs/linux-users-and-permissions.json",
+      "sha256": "8acc08ce569db56f7f49d4bd0f9058f9c36774e1a61579f2ec5a256eea77b481",
+      "size": 10560
     },
     {
       "id": "python-app-wont-start",
-      "version": 1,
+      "version": 2,
       "track": "python",
       "title": "The app that won't start",
       "path": "labs/python-app-wont-start.json",
-      "sha256": "61b55e9a12680a2b1ad5a2b8936d27a18fd27a1b0eeede49e43b8201a63b8ff2",
-      "size": 7890
+      "sha256": "f25ce67cd4057e2a2fa155f43bfd950bb7a7026966b0fa00542ee7167965a27c",
+      "size": 11958
     },
     {
       "id": "python-async-that-isnt",
-      "version": 1,
+      "version": 2,
       "track": "python",
       "title": "Async that isn't",
       "path": "labs/python-async-that-isnt.json",
-      "sha256": "f2d3034a192ef740cf4573967ac55a3170505d108fd9f694ccc97dd5273a2d9b",
-      "size": 17852
+      "sha256": "e03d6dd450964541a940f7fe68d96e18404c55486f75bfef81fd3c4cfa703428",
+      "size": 20315
     },
     {
       "id": "python-dependency-hell",
-      "version": 1,
+      "version": 2,
       "track": "python",
       "title": "Dependency hell",
       "path": "labs/python-dependency-hell.json",
-      "sha256": "3247c9fbf09a290389cadbf1a8a8b8cd975a2416adfcdf80060f1d9a34367b43",
-      "size": 10628
+      "sha256": "1d98706abd95ec5aa96556d3623d57843221c57ba1ca01bef8c4f17008d8c2c5",
+      "size": 13623
     },
     {
       "id": "python-tests-pass-on-my-machine",
-      "version": 1,
+      "version": 2,
       "track": "python",
       "title": "Tests pass on my machine",
       "path": "labs/python-tests-pass-on-my-machine.json",
-      "sha256": "e0d68ced9bdf44233c5a53a9867b1872a4e8ca98c242fe497df3d58310b93945",
-      "size": 12477
+      "sha256": "6f9e9b9525e8d9a6fb3cf0481f9997815c5e65b703df2f110f15acae204eca4c",
+      "size": 15364
     }
   ]
 }

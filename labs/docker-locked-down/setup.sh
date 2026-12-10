@@ -1,6 +1,6 @@
 set -e
 cd "$LAB_DIR"
 chmod +x run.sh
-docker pull -q busybox:1.36 >/dev/null
+for i in 1 2 3 4; do docker pull -q busybox:1.36 >/dev/null 2>&1 && break; [ $i = 4 ] && docker pull -q busybox:1.36; sleep 5; done
 docker build -q -t shop app >/dev/null
 ./run.sh

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Counts sales. On SIGTERM it saves its count and exits cleanly; SIGKILL gives it no chance.
+trap 'echo "$(date +%T) got SIGTERM: saved the count, bye" >> /lab/logs/ticker.log; exit 0' TERM
+while :; do sleep 1; done

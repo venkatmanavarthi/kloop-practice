@@ -1,12 +1,12 @@
 {
   "id": "docker-first-containers",
-  "version": 1,
+  "version": 2,
   "track": "docker",
   "title": "Your first containers",
   "order": 1,
   "summary": "Run a web server in a container and make it work: publish its port, read its logs, mount a folder into it, and replace it cleanly.",
   "level": "beginner",
-  "minutes": 20,
+  "minutes": 35,
   "image": "docker:27-dind",
   "workdir": "/lab",
   "shell": "sh",
@@ -18,6 +18,26 @@
   ],
   "steps": [
     {
+      "id": "first-run",
+      "title": "Your first container",
+      "kind": "learn",
+      "hints": [
+        "`-d` runs a container in the background; `--name` names it.",
+        "The container needs a command that keeps running, like `sleep 3600`.",
+        "`docker run -d --name hello busybox:1.36 sleep 3600`."
+      ]
+    },
+    {
+      "id": "publish",
+      "title": "Publish a port",
+      "kind": "learn",
+      "hints": [
+        "Publish with `-p <your-port>:<container-port>`.",
+        "BusyBox `httpd -f -p 80 -h /etc` serves `/etc` on port 80 inside the container.",
+        "`docker run -d --name demo -p 9090:80 busybox:1.36 httpd -f -p 80 -h /etc`."
+      ]
+    },
+    {
       "id": "ports",
       "title": "Running, but nobody can reach it",
       "open": [
@@ -27,6 +47,17 @@
         "`docker ps` shows `80/tcp` with no `->`: nothing on the host leads to it.",
         "Publish the port with `-p <host-port>:<container-port>`.",
         "Add `-p 8080:80` to the `docker run` line, then `./run.sh`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "settings-and-logs",
+      "title": "Settings and logs",
+      "kind": "learn",
+      "hints": [
+        "`-e GREETING=hello` sets the variable inside the container.",
+        "The container's command must print it: `sh -c 'echo \"$GREETING\"'`.",
+        "`docker run --name greeter -e GREETING=hello busybox:1.36 sh -c 'echo \"$GREETING from a container\"'`."
       ]
     },
     {
@@ -40,7 +71,8 @@
         "`docker logs web` says `SHOP_NAME is not set`.",
         "Pass environment variables with `-e NAME=value`.",
         "Add `-e SHOP_NAME=\"Corner Shop\"` to the `docker run` line."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "bind-mount",
@@ -53,7 +85,8 @@
         "The server serves `/www`, so `/www/specials/today.html` is served at `/specials/today.html`.",
         "Mount the host folder at `/www/specials`.",
         "Add `-v \"$PWD/specials:/www/specials:ro\"` to the `docker run` line."
-      ]
+      ],
+      "kind": "learn"
     },
     {
       "id": "names",
@@ -65,7 +98,8 @@
         "The old `web` container still exists, so its name is taken.",
         "Remove the old container before starting the new one.",
         "Add `docker rm -f web >/dev/null 2>&1` before the `docker run` line."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

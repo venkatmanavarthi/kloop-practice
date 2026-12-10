@@ -1,0 +1,4 @@
+#!/bin/bash
+# Processes orders. Keeps its log open, and writes a line every second.
+exec 3>>/var/tmp/.orders-worker.log
+while :; do echo "$(date +%T) processed an order" >&3; sleep 1; done

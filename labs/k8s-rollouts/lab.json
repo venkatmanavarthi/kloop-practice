@@ -1,11 +1,11 @@
 {
   "id": "k8s-rollouts",
-  "version": 1,
+  "version": 2,
   "track": "kubernetes",
   "title": "Rollouts that go wrong",
   "summary": "Deploying without breaking things: liveness probes that kill starting pods, deploys that drop traffic, and rolling back a bad release for real.",
   "level": "intermediate",
-  "minutes": 40,
+  "minutes": 50,
   "order": 2,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "liveness-basics",
+      "title": "Liveness probes restart containers",
+      "kind": "learn",
+      "hints": [
+        "Save the YAML in the instructions as `k8s/alive.yaml`.",
+        "`kubectl apply -f k8s/alive.yaml`, then wait about 15 seconds.",
+        "`kubectl -n shop describe pod alive` shows \"Liveness probe failed\" events."
+      ],
+      "open": [
+        "k8s/alive.yaml"
+      ]
+    },
+    {
       "id": "liveness",
       "title": "Killed while starting",
       "open": [
@@ -27,7 +40,8 @@
         "The events say `Liveness probe failed … will be restarted`. The api needs about 8 seconds; the probe gives it 4.",
         "Keep the tight liveness probe for running pods, and give start-up its own allowance.",
         "Add a `startupProbe` on `/healthz` port 8080 with `periodSeconds: 2` and `failureThreshold: 15` (up to 30s to start)."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "zero-downtime",
@@ -39,6 +53,17 @@
         "`Recreate` means a window with no pods at all.",
         "Use `strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}`: a new pod must be Ready before an old one goes.",
         "If a few calls still fail, they're hitting pods that are shutting down. Add `lifecycle: {preStop: {exec: {command: [\"sleep\", \"3\"]}}}` to the container."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "history",
+      "title": "Rollout history",
+      "kind": "learn",
+      "hints": [
+        "`kubectl -n shop rollout history deploy/api`: the last line is the current one.",
+        "`kubectl -n shop describe deploy api` shows it in the annotations too.",
+        "Write just the number."
       ]
     },
     {
@@ -51,7 +76,8 @@
         "`kubectl -n shop logs` on the new pod: `CATALOG_PATH is not set`.",
         "`kubectl -n shop rollout undo deploy/api`, then `rollout status`.",
         "Set `VERSION` back to `\"1.4.0\"` in `k8s/api.yaml`. `kubectl diff -f k8s/api.yaml` should show nothing to change."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

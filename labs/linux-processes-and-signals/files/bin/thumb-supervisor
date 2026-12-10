@@ -1,0 +1,3 @@
+#!/bin/bash
+# Keeps the thumbnailer running: starts it again whenever it exits.
+while :; do /lab/bin/thumbnailer; sleep 1; done

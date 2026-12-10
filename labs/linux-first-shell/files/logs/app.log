@@ -1,0 +1,250 @@
+2026-12-09T08:00:50Z WARN  slow query (1.8s)
+2026-12-09T08:01:44Z INFO  order placed
+2026-12-09T08:02:57Z INFO  user signed in
+2026-12-09T08:03:44Z INFO  cart updated
+2026-12-09T08:04:47Z INFO  stock synced
+2026-12-09T08:05:07Z INFO  order placed
+2026-12-09T08:06:14Z INFO  cart updated
+2026-12-09T08:07:35Z INFO  order placed
+2026-12-09T08:08:57Z INFO  cart updated
+2026-12-09T08:09:15Z INFO  stock synced
+2026-12-09T08:10:38Z INFO  order placed
+2026-12-09T08:11:20Z INFO  stock synced
+2026-12-09T08:12:31Z INFO  user signed in
+2026-12-09T08:13:23Z WARN  retrying payment call
+2026-12-09T08:14:43Z INFO  order placed
+2026-12-09T08:15:23Z INFO  order placed
+2026-12-09T08:16:02Z INFO  user signed in
+2026-12-09T08:17:06Z WARN  retrying payment call
+2026-12-09T08:18:57Z INFO  cart updated
+2026-12-09T08:19:45Z INFO  stock synced
+2026-12-09T08:20:21Z INFO  order placed
+2026-12-09T08:21:23Z WARN  retrying payment call
+2026-12-09T08:22:33Z INFO  cart updated
+2026-12-09T08:23:21Z INFO  stock synced
+2026-12-09T08:24:03Z INFO  user signed in
+2026-12-09T08:25:52Z INFO  stock synced
+2026-12-09T08:26:32Z INFO  user signed in
+2026-12-09T08:27:22Z WARN  slow query (1.8s)
+2026-12-09T08:28:50Z INFO  order placed
+2026-12-09T08:29:20Z INFO  user signed in
+2026-12-09T08:30:40Z INFO  order placed
+2026-12-09T08:31:02Z INFO  stock synced
+2026-12-09T08:32:56Z INFO  stock synced
+2026-12-09T08:33:03Z INFO  stock synced
+2026-12-09T08:34:00Z INFO  order placed
+2026-12-09T08:35:58Z INFO  stock synced
+2026-12-09T08:36:42Z INFO  order placed
+2026-12-09T08:37:58Z INFO  stock synced
+2026-12-09T08:38:40Z INFO  order placed
+2026-12-09T08:39:42Z INFO  stock synced
+2026-12-09T08:40:11Z INFO  order placed
+2026-12-09T08:41:55Z INFO  order placed
+2026-12-09T08:42:06Z INFO  order placed
+2026-12-09T08:43:52Z INFO  cart updated
+2026-12-09T08:44:35Z INFO  user signed in
+2026-12-09T08:45:11Z WARN  retrying payment call
+2026-12-09T08:46:01Z INFO  stock synced
+2026-12-09T08:47:37Z INFO  order placed
+2026-12-09T08:48:33Z INFO  order placed
+2026-12-09T08:49:49Z WARN  retrying payment call
+2026-12-09T08:50:58Z INFO  stock synced
+2026-12-09T08:51:00Z INFO  stock synced
+2026-12-09T08:52:42Z INFO  cart updated
+2026-12-09T08:53:26Z INFO  order placed
+2026-12-09T08:54:30Z INFO  cart updated
+2026-12-09T08:55:40Z WARN  slow query (1.8s)
+2026-12-09T08:56:00Z INFO  order placed
+2026-12-09T08:57:54Z ERROR payment declined: card expired
+2026-12-09T08:58:07Z INFO  cart updated
+2026-12-09T08:59:17Z INFO  cart updated
+2026-12-09T09:00:47Z INFO  cart updated
+2026-12-09T09:01:23Z ERROR template not found: promo.html
+2026-12-09T09:02:54Z INFO  cart updated
+2026-12-09T09:03:05Z INFO  user signed in
+2026-12-09T09:04:45Z INFO  stock synced
+2026-12-09T09:05:59Z INFO  user signed in
+2026-12-09T09:06:03Z WARN  slow query (1.8s)
+2026-12-09T09:07:00Z INFO  order placed
+2026-12-09T09:08:19Z INFO  cart updated
+2026-12-09T09:09:53Z ERROR stock sync failed: timeout
+2026-12-09T09:10:20Z INFO  user signed in
+2026-12-09T09:11:46Z ERROR stock sync failed: timeout
+2026-12-09T09:12:10Z INFO  cart updated
+2026-12-09T09:13:07Z ERROR stock sync failed: timeout
+2026-12-09T09:14:10Z ERROR template not found: promo.html
+2026-12-09T09:15:30Z WARN  retrying payment call
+2026-12-09T09:16:28Z INFO  user signed in
+2026-12-09T09:17:36Z INFO  user signed in
+2026-12-09T09:18:03Z INFO  user signed in
+2026-12-09T09:19:46Z WARN  slow query (1.8s)
+2026-12-09T09:20:38Z WARN  retrying payment call
+2026-12-09T09:21:56Z INFO  cart updated
+2026-12-09T09:22:43Z INFO  stock synced
+2026-12-09T09:23:57Z INFO  cart updated
+2026-12-09T09:24:18Z WARN  slow query (1.8s)
+2026-12-09T09:25:17Z INFO  stock synced
+2026-12-09T09:26:58Z INFO  order placed
+2026-12-09T09:27:09Z INFO  cart updated
+2026-12-09T09:28:54Z INFO  stock synced
+2026-12-09T09:29:05Z INFO  stock synced
+2026-12-09T09:30:12Z INFO  cart updated
+2026-12-09T09:31:03Z INFO  stock synced
+2026-12-09T09:32:13Z INFO  user signed in
+2026-12-09T09:33:00Z INFO  stock synced
+2026-12-09T09:34:05Z INFO  user signed in
+2026-12-09T09:35:14Z INFO  stock synced
+2026-12-09T09:36:57Z INFO  user signed in
+2026-12-09T09:37:33Z WARN  retrying payment call
+2026-12-09T09:38:37Z INFO  cart updated
+2026-12-09T09:39:12Z INFO  order placed
+2026-12-09T09:40:44Z INFO  user signed in
+2026-12-09T09:41:36Z INFO  user signed in
+2026-12-09T09:42:33Z INFO  cart updated
+2026-12-09T09:43:59Z INFO  stock synced
+2026-12-09T09:44:06Z INFO  user signed in
+2026-12-09T09:45:50Z INFO  order placed
+2026-12-09T09:46:38Z INFO  order placed
+2026-12-09T09:47:33Z INFO  order placed
+2026-12-09T09:48:13Z INFO  stock synced
+2026-12-09T09:49:13Z INFO  user signed in
+2026-12-09T09:50:17Z ERROR stock sync failed: timeout
+2026-12-09T09:51:28Z INFO  cart updated
+2026-12-09T09:52:02Z INFO  user signed in
+2026-12-09T09:53:11Z INFO  stock synced
+2026-12-09T09:54:03Z INFO  order placed
+2026-12-09T09:55:55Z INFO  stock synced
+2026-12-09T09:56:54Z INFO  order placed
+2026-12-09T09:57:40Z WARN  retrying payment call
+2026-12-09T09:58:45Z ERROR payment declined: card expired
+2026-12-09T09:59:36Z INFO  cart updated
+2026-12-09T10:00:58Z INFO  stock synced
+2026-12-09T10:01:54Z INFO  cart updated
+2026-12-09T10:02:15Z INFO  cart updated
+2026-12-09T10:03:16Z INFO  user signed in
+2026-12-09T10:04:35Z INFO  order placed
+2026-12-09T10:05:03Z WARN  retrying payment call
+2026-12-09T10:06:45Z INFO  stock synced
+2026-12-09T10:07:09Z INFO  user signed in
+2026-12-09T10:08:12Z INFO  user signed in
+2026-12-09T10:09:28Z INFO  order placed
+2026-12-09T10:10:23Z INFO  user signed in
+2026-12-09T10:11:23Z INFO  stock synced
+2026-12-09T10:12:28Z INFO  cart updated
+2026-12-09T10:13:58Z WARN  slow query (1.8s)
+2026-12-09T10:14:58Z INFO  cart updated
+2026-12-09T10:15:10Z INFO  cart updated
+2026-12-09T10:16:39Z INFO  user signed in
+2026-12-09T10:17:08Z WARN  retrying payment call
+2026-12-09T10:18:59Z ERROR stock sync failed: timeout
+2026-12-09T10:19:40Z WARN  slow query (1.8s)
+2026-12-09T10:20:21Z INFO  user signed in
+2026-12-09T10:21:30Z WARN  slow query (1.8s)
+2026-12-09T10:22:09Z INFO  user signed in
+2026-12-09T10:23:03Z INFO  cart updated
+2026-12-09T10:24:35Z INFO  cart updated
+2026-12-09T10:25:09Z INFO  user signed in
+2026-12-09T10:26:15Z INFO  cart updated
+2026-12-09T10:27:36Z INFO  user signed in
+2026-12-09T10:28:10Z INFO  user signed in
+2026-12-09T10:29:20Z INFO  stock synced
+2026-12-09T10:30:07Z WARN  slow query (1.8s)
+2026-12-09T10:31:03Z ERROR template not found: promo.html
+2026-12-09T10:32:42Z WARN  slow query (1.8s)
+2026-12-09T10:33:53Z INFO  user signed in
+2026-12-09T10:34:48Z INFO  cart updated
+2026-12-09T10:35:27Z ERROR stock sync failed: timeout
+2026-12-09T10:36:59Z ERROR payment declined: card expired
+2026-12-09T10:37:18Z INFO  stock synced
+2026-12-09T10:38:03Z WARN  retrying payment call
+2026-12-09T10:39:40Z INFO  order placed
+2026-12-09T10:40:32Z INFO  user signed in
+2026-12-09T10:41:28Z INFO  order placed
+2026-12-09T10:42:33Z INFO  user signed in
+2026-12-09T10:43:27Z INFO  order placed
+2026-12-09T10:44:13Z WARN  retrying payment call
+2026-12-09T10:45:08Z INFO  cart updated
+2026-12-09T10:46:14Z INFO  cart updated
+2026-12-09T10:47:05Z INFO  order placed
+2026-12-09T10:48:46Z WARN  retrying payment call
+2026-12-09T10:49:11Z INFO  cart updated
+2026-12-09T10:50:42Z INFO  cart updated
+2026-12-09T10:51:12Z INFO  order placed
+2026-12-09T10:52:46Z INFO  stock synced
+2026-12-09T10:53:58Z WARN  slow query (1.8s)
+2026-12-09T10:54:22Z INFO  user signed in
+2026-12-09T10:55:40Z INFO  stock synced
+2026-12-09T10:56:26Z INFO  stock synced
+2026-12-09T10:57:42Z INFO  user signed in
+2026-12-09T10:58:36Z INFO  user signed in
+2026-12-09T10:59:44Z INFO  user signed in
+2026-12-09T11:00:54Z INFO  order placed
+2026-12-09T11:01:59Z INFO  stock synced
+2026-12-09T11:02:04Z ERROR payment declined: card expired
+2026-12-09T11:03:15Z INFO  user signed in
+2026-12-09T11:04:55Z INFO  stock synced
+2026-12-09T11:05:57Z INFO  order placed
+2026-12-09T11:06:06Z INFO  stock synced
+2026-12-09T11:07:01Z INFO  cart updated
+2026-12-09T11:08:05Z INFO  cart updated
+2026-12-09T11:09:10Z INFO  order placed
+2026-12-09T11:10:35Z INFO  order placed
+2026-12-09T11:11:59Z INFO  cart updated
+2026-12-09T11:12:53Z INFO  stock synced
+2026-12-09T11:13:44Z INFO  stock synced
+2026-12-09T11:14:55Z INFO  order placed
+2026-12-09T11:15:02Z INFO  user signed in
+2026-12-09T11:16:31Z INFO  user signed in
+2026-12-09T11:17:07Z INFO  stock synced
+2026-12-09T11:18:34Z WARN  slow query (1.8s)
+2026-12-09T11:19:09Z WARN  retrying payment call
+2026-12-09T11:20:10Z INFO  order placed
+2026-12-09T11:21:24Z ERROR template not found: promo.html
+2026-12-09T11:22:53Z INFO  order placed
+2026-12-09T11:23:03Z INFO  user signed in
+2026-12-09T11:24:15Z INFO  user signed in
+2026-12-09T11:25:53Z INFO  user signed in
+2026-12-09T11:26:54Z WARN  slow query (1.8s)
+2026-12-09T11:27:09Z INFO  user signed in
+2026-12-09T11:28:27Z INFO  order placed
+2026-12-09T11:29:33Z INFO  cart updated
+2026-12-09T11:30:27Z INFO  cart updated
+2026-12-09T11:31:01Z INFO  cart updated
+2026-12-09T11:32:25Z INFO  stock synced
+2026-12-09T11:33:51Z INFO  order placed
+2026-12-09T11:34:41Z INFO  user signed in
+2026-12-09T11:35:39Z WARN  retrying payment call
+2026-12-09T11:36:51Z INFO  order placed
+2026-12-09T11:37:16Z INFO  order placed
+2026-12-09T11:38:27Z INFO  cart updated
+2026-12-09T11:39:18Z ERROR payment declined: card expired
+2026-12-09T11:40:41Z INFO  cart updated
+2026-12-09T11:41:38Z INFO  user signed in
+2026-12-09T11:42:37Z INFO  cart updated
+2026-12-09T11:43:32Z INFO  cart updated
+2026-12-09T11:44:58Z WARN  retrying payment call
+2026-12-09T11:45:17Z INFO  cart updated
+2026-12-09T11:46:47Z INFO  user signed in
+2026-12-09T11:47:39Z WARN  slow query (1.8s)
+2026-12-09T11:48:12Z INFO  user signed in
+2026-12-09T11:49:35Z INFO  user signed in
+2026-12-09T11:50:30Z INFO  user signed in
+2026-12-09T11:51:21Z INFO  cart updated
+2026-12-09T11:52:34Z INFO  stock synced
+2026-12-09T11:53:25Z ERROR payment declined: card expired
+2026-12-09T11:54:10Z ERROR payment declined: card expired
+2026-12-09T11:55:20Z INFO  stock synced
+2026-12-09T11:56:56Z INFO  cart updated
+2026-12-09T11:57:49Z INFO  order placed
+2026-12-09T11:58:04Z INFO  user signed in
+2026-12-09T11:59:03Z INFO  stock synced
+2026-12-09T12:00:22Z WARN  slow query (1.8s)
+2026-12-09T12:01:43Z INFO  cart updated
+2026-12-09T12:02:42Z INFO  user signed in
+2026-12-09T12:03:12Z INFO  user signed in
+2026-12-09T12:04:33Z WARN  slow query (1.8s)
+2026-12-09T12:05:47Z INFO  stock synced
+2026-12-09T12:06:40Z INFO  cart updated
+2026-12-09T12:07:06Z INFO  order placed
+2026-12-09T12:08:35Z INFO  order placed
+2026-12-09T12:09:36Z INFO  cart updated

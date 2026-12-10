@@ -1,11 +1,11 @@
 {
   "id": "python-async-that-isnt",
-  "version": 1,
+  "version": 2,
   "track": "python",
   "title": "Async that isn't",
   "summary": "Why an asyncio service is slow or stuck: a blocking call in the event loop, awaits run one by one, fire-and-forget tasks, and a retry loop that swallows cancellation.",
   "level": "advanced",
-  "minutes": 30,
+  "minutes": 35,
   "order": 1,
   "image": "python:3.12-slim",
   "workdir": "/lab",
@@ -17,6 +17,19 @@
   ],
   "steps": [
     {
+      "id": "event-loop",
+      "title": "One thread, many waits",
+      "kind": "learn",
+      "hints": [
+        "Each wait is `await asyncio.sleep(1)` inside an `async def`.",
+        "Start them together with `asyncio.gather(...)`.",
+        "Use the example in the instructions."
+      ],
+      "open": [
+        "learn/together.py"
+      ]
+    },
+    {
       "id": "blocking",
       "title": "One slow call freezes everything",
       "open": [
@@ -27,7 +40,8 @@
         "`legacy_sdk.get_price` calls `time.sleep`: it holds the event loop's only thread.",
         "Run the blocking call in a worker thread and await it.",
         "`return await asyncio.to_thread(legacy_sdk.get_price, sku)`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "sequential",
@@ -39,7 +53,8 @@
         "Each loop iteration waits for its price before starting the next.",
         "Create all the coroutines first, then wait for all of them together.",
         "`return list(await asyncio.gather(*(price(s) for s in skus)))`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "fire-and-forget",
@@ -51,7 +66,8 @@
         "Nothing awaits the tasks `create_task` returns.",
         "`async with asyncio.TaskGroup() as tg:` waits for every task created in it before the block ends.",
         "Inside the TaskGroup: `tg.create_task(save(order, db))` for each order."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "cancellation",
@@ -63,7 +79,8 @@
         "`except BaseException` catches `CancelledError` too, and the loop just retries.",
         "Only retry real errors: those are `Exception` subclasses.",
         "Change `except BaseException:` to `except Exception:`."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

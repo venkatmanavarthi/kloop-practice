@@ -1,11 +1,11 @@
 {
   "id": "python-dependency-hell",
-  "version": 1,
+  "version": 2,
   "track": "python",
   "title": "Dependency hell",
   "summary": "Why fresh installs break: version conflicts pip can't resolve, an unpinned dependency's new major version, and an import nobody declared.",
   "level": "intermediate",
-  "minutes": 25,
+  "minutes": 35,
   "order": 1,
   "image": "python:3.12-slim",
   "workdir": "/lab",
@@ -17,6 +17,16 @@
   ],
   "steps": [
     {
+      "id": "pip-basics",
+      "title": "How pip resolves",
+      "kind": "learn",
+      "hints": [
+        "`python -m venv learn-venv`.",
+        "Install with that venv's pip: `learn-venv/bin/pip install ...`.",
+        "`learn-venv/bin/pip install textfmt==2.0`."
+      ]
+    },
+    {
       "id": "conflict",
       "title": "ResolutionImpossible",
       "open": [
@@ -26,6 +36,17 @@
         "pip says `paylib 1.4 depends on shopkit<2`, and you asked for `shopkit==2.0`.",
         "`ls /wheels`: there's a `paylib` 1.5. `pip install paylib==1.5 && pip show paylib` shows what it requires.",
         "Change `paylib==1.4` to `paylib==1.5`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "freeze",
+      "title": "Freezing an environment",
+      "kind": "learn",
+      "hints": [
+        "`learn-venv/bin/pip freeze`.",
+        "Redirect it into `notes/learn-lock.txt`.",
+        "It should list `colorlib==1.0` and `textfmt==2.0`."
       ]
     },
     {
@@ -38,7 +59,8 @@
         "The fresh install gets `textfmt` 3.0, where `money` was renamed `format_money`.",
         "Allow 2.x releases but not 3.0.",
         "`textfmt>=2.0,<3` (or `textfmt~=2.0`)."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "undeclared",
@@ -51,7 +73,8 @@
         "`ModuleNotFoundError: No module named 'colorlib'`.",
         "`textfmt` 2.1 no longer requires colorlib, and `app.py` imports it directly.",
         "Add `colorlib==1.0` back to `requirements.txt`."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

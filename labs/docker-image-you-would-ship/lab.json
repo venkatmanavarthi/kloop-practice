@@ -1,11 +1,11 @@
 {
   "id": "docker-image-you-would-ship",
-  "version": 1,
+  "version": 2,
   "track": "docker",
   "title": "An image you'd ship",
   "summary": "Take a container image from \"works on my machine\" to production-ready: the build context, image size, PID 1 and signals, and running as non-root.",
   "level": "intermediate",
-  "minutes": 40,
+  "minutes": 60,
   "order": 1,
   "image": "docker:27-dind",
   "workdir": "/lab",
@@ -19,6 +19,19 @@
   ],
   "steps": [
     {
+      "id": "build-and-run",
+      "title": "Build and run the shop",
+      "kind": "learn",
+      "hints": [
+        "Build: `docker build -t shop app`.",
+        "The app listens on 8080 inside the container (`EXPOSE 8080`).",
+        "`docker run -d --name shop-learn -p 8090:8080 shop`."
+      ],
+      "open": [
+        "app/Dockerfile"
+      ]
+    },
+    {
       "id": "build-context",
       "title": "COPY can't find a folder that's right there",
       "open": [
@@ -29,6 +42,17 @@
         "Docker only sees the build context: the folder you pass to `docker build`, minus what `.dockerignore` excludes.",
         "`cat app/.dockerignore`: does any line match `config`?",
         "Remove the rule that excludes the config folder. `*.env` is also suspicious: what's inside `config/`?"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "layers",
+      "title": "Where the size comes from",
+      "kind": "learn",
+      "hints": [
+        "`docker images shop` has a SIZE column.",
+        "Copy it exactly, with its unit.",
+        "`docker images --format \"{{.Size}}\" shop > notes/size.txt`."
       ]
     },
     {
@@ -42,6 +66,17 @@
         "`docker history shop` shows which instruction added the weight.",
         "`du -sh app/*` shows the biggest thing in the build context. Does the app need it at runtime?",
         "Exclude it from the build context in `.dockerignore`, or go back to copying only what the app needs."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "stopping",
+      "title": "How containers stop",
+      "kind": "learn",
+      "hints": [
+        "Compare `time docker stop` on a container with and without `--init`.",
+        "`--init` goes before the image name.",
+        "`docker run -d --name sleeper-init --init busybox:1.36 sleep 600`."
       ]
     },
     {
@@ -54,6 +89,17 @@
         "`docker exec <name> ps` lists the processes. Which one is PID 1?",
         "Try `exec httpd …` so the server becomes PID 1. Does it stop faster? PID 1 has no default signal handling, and BusyBox `httpd` doesn't install a handler for `SIGTERM`.",
         "Make PID 1 something that handles the signal: run `httpd` in the background, `trap 'kill -TERM \"$server\"' TERM`, then `wait`. Or add a tiny init such as tini to the image."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "users",
+      "title": "Who a container runs as",
+      "kind": "learn",
+      "hints": [
+        "`--user <uid>` picks the user.",
+        "Leave out `--rm` so the container stays for the check.",
+        "`docker run --name as-nobody --user 65534 busybox:1.36 id`."
       ]
     },
     {
@@ -66,7 +112,8 @@
         "`RUN addgroup -S app && adduser -S -G app app` creates a system user on BusyBox and Alpine. `USER app` switches to it.",
         "If the container exits right after you add `USER`, run `docker logs` on it. What can't it write?",
         "Directories created by `RUN` belong to root. `chown app:app data` before `USER` hands it over."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

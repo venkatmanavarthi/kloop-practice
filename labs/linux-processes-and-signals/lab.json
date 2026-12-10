@@ -1,0 +1,86 @@
+{
+  "id": "linux-processes-and-signals",
+  "version": 1,
+  "title": "Processes and signals",
+  "order": 1,
+  "level": "intermediate",
+  "minutes": 40,
+  "track": "linux",
+  "image": "ubuntu:24.04",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 512,
+  "open": [
+    "README.md",
+    "services.sh"
+  ],
+  "summary": "ps, top and /proc on a live server: signals and clean shutdowns, a CPU hog that keeps coming back, a port someone else holds, and a stale pid file.",
+  "steps": [
+    {
+      "id": "ps",
+      "title": "Processes",
+      "kind": "learn",
+      "hints": [
+        "`pgrep -a httpd`.",
+        "`ps aux | grep httpd` works too (ignore the grep itself).",
+        "`pgrep -of 'httpd -f -p 8080' > notes/web-pid.txt`."
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "Signals",
+      "kind": "learn",
+      "hints": [
+        "`pgrep -a ticker` finds it.",
+        "`kill <pid>` sends SIGTERM. Avoid `-9`.",
+        "`pkill -f bin/ticker`, then `cat logs/ticker.log`."
+      ]
+    },
+    {
+      "id": "cpu-hog",
+      "title": "The site is slow",
+      "kind": "fix",
+      "hints": [
+        "`top` shows what uses the CPU.",
+        "Kill it, and watch: it comes back. `ps -ef --forest` shows its parent.",
+        "Stop `thumb-supervisor` first, then `thumbnailer`."
+      ]
+    },
+    {
+      "id": "proc-files",
+      "title": "What a process has open",
+      "kind": "learn",
+      "hints": [
+        "`pgrep -a worker` gives its PID.",
+        "`ls -l /proc/<pid>/fd` or `lsof -p <pid>`.",
+        "Look for the `.log` file."
+      ]
+    },
+    {
+      "id": "port-in-use",
+      "title": "The site is down for maintenance… still",
+      "kind": "fix",
+      "hints": [
+        "`./services.sh restart web` says why it fails.",
+        "`ss -ltnp` or `fuser -v 8080/tcp` shows who holds port 8080.",
+        "Kill the old maintenance server, then `./services.sh start web`."
+      ],
+      "open": [
+        "services.sh"
+      ]
+    },
+    {
+      "id": "stale-pid",
+      "title": "The worker won't start after a crash",
+      "kind": "fix",
+      "hints": [
+        "`cat run/worker.pid`: is that PID alive? `kill -0 <pid>`.",
+        "`start` trusts the pid file without checking.",
+        "In `start`, treat the pid file as stale unless `kill -0 \"$(cat run/$1.pid)\"` succeeds."
+      ],
+      "open": [
+        "services.sh"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "linux-first-shell",
+  "version": 1,
+  "title": "First steps in the shell",
+  "order": 1,
+  "level": "beginner",
+  "minutes": 35,
+  "track": "linux",
+  "image": "ubuntu:24.04",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 512,
+  "open": [
+    "README.md"
+  ],
+  "summary": "Find your way around a Linux server: files and folders, grep and find, pipes, PATH, and why a script that works in your terminal fails when it runs on a schedule.",
+  "steps": [
+    {
+      "id": "navigate",
+      "title": "Find your way around",
+      "kind": "learn",
+      "hints": [
+        "`mkdir -p archive/2026` makes both folders.",
+        "`cp` copies; `mv` would move the original away.",
+        "`cp logs/app.log archive/2026/`."
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Search files",
+      "kind": "learn",
+      "hints": [
+        "`grep -c ERROR logs/app.log` counts.",
+        "`find config -name '*.bak'` finds the backup.",
+        "Redirect each answer with `> notes/<file>`."
+      ]
+    },
+    {
+      "id": "pipes",
+      "title": "Pipes",
+      "kind": "learn",
+      "hints": [
+        "Start with `cut -d' ' -f1 logs/access.log`.",
+        "`sort | uniq -c | sort -rn` counts and orders.",
+        "Take the first line's address: `head -n 1`."
+      ]
+    },
+    {
+      "id": "report",
+      "title": "The report is wrong",
+      "kind": "fix",
+      "hints": [
+        "Run `./report.sh` and compare with your pipeline from the last step.",
+        "`uniq` only merges adjacent lines, and `sort -r` sorts text, not numbers.",
+        "Use `sort | uniq -c | sort -rn | head -n 3`."
+      ],
+      "open": [
+        "report.sh"
+      ]
+    },
+    {
+      "id": "path",
+      "title": "How the shell finds commands",
+      "kind": "learn",
+      "hints": [
+        "`shopctl` lives in `/lab/bin`.",
+        "Add `/lab/bin` to `PATH` in `~/.bashrc`.",
+        "`echo 'export PATH=\"$PATH:/lab/bin\"' >> ~/.bashrc`, then open a new terminal or `source ~/.bashrc`."
+      ]
+    },
+    {
+      "id": "nightly",
+      "title": "The nightly backup never runs",
+      "kind": "fix",
+      "hints": [
+        "`env -i /bin/bash ./nightly.sh` shows the error.",
+        "With an empty environment, PATH doesn't include `/lab/bin`.",
+        "Call `/lab/bin/shopctl backup` by its full path, or set `PATH` at the top of the script."
+      ],
+      "open": [
+        "nightly.sh"
+      ]
+    }
+  ]
+}

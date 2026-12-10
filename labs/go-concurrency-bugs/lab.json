@@ -1,11 +1,11 @@
 {
   "id": "go-concurrency-bugs",
-  "version": 1,
+  "version": 2,
   "track": "go",
   "title": "Races, leaks and lost deadlines",
   "summary": "The four concurrency bugs every Go service meets: a data race, leaked goroutines, a context nobody honours, and a WaitGroup that stops waiting too soon.",
   "level": "intermediate",
-  "minutes": 40,
+  "minutes": 50,
   "order": 1,
   "image": "golang:1.24-bookworm",
   "workdir": "/lab",
@@ -16,6 +16,19 @@
   ],
   "steps": [
     {
+      "id": "race-detector",
+      "title": "The race detector",
+      "kind": "learn",
+      "hints": [
+        "Run `go test -race ./learn/counter` and read which line races.",
+        "`views++` from many goroutines is the race.",
+        "Use `var views atomic.Int64` and `views.Add(1)`, or a `sync.Mutex` around `views++`."
+      ],
+      "open": [
+        "learn/counter/counter.go"
+      ]
+    },
+    {
       "id": "race",
       "title": "Concurrent map writes",
       "open": [
@@ -25,7 +38,8 @@
         "The race report shows two goroutines in `Counter.Hit` touching the map at once.",
         "Guard the map with a `sync.Mutex` field on `Counter`.",
         "Lock and `defer` unlock in both `Hit` and `Get`: reads race with writes too."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "leak",
@@ -37,6 +51,20 @@
         "After `First` returns, nobody receives from `results`. The later backends block forever on `results <- r`.",
         "Give the channel room for every answer, so a send never has to wait for a receiver.",
         "`results := make(chan string, len(backends))`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "context-basics",
+      "title": "Contexts and deadlines",
+      "kind": "learn",
+      "hints": [
+        "`go run ./learn/ctxdemo`.",
+        "Redirect its output: `> notes/ctx-err.txt`.",
+        "It prints `context deadline exceeded`."
+      ],
+      "open": [
+        "learn/ctxdemo/main.go"
       ]
     },
     {
@@ -49,7 +77,8 @@
         "`ctx` is passed in, but never used.",
         "Build the request with `http.NewRequestWithContext(ctx, http.MethodGet, url, nil)`.",
         "Then send it with `http.DefaultClient.Do(req)` instead of `http.Get`. The error it returns wraps `context.DeadlineExceeded`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "waitgroup",
@@ -61,7 +90,8 @@
         "If `Wait` runs before any goroutine has started, the counter is still 0.",
         "`wg.Add(1)` belongs in the loop, before `go`.",
         "Move `wg.Add(1)` out of the goroutine, just above `go func() {`."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

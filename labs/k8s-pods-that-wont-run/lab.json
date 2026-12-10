@@ -1,11 +1,11 @@
 {
   "id": "k8s-pods-that-wont-run",
-  "version": 1,
+  "version": 2,
   "track": "kubernetes",
   "title": "Pods that won't run",
   "summary": "A small shop on a real Kubernetes cluster. Work through the four classic failures: ImagePullBackOff, CrashLoopBackOff, Pending, and a pod that never becomes Ready.",
   "level": "intermediate",
-  "minutes": 45,
+  "minutes": 65,
   "order": 1,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "first-pod",
+      "title": "Write a Pod",
+      "kind": "learn",
+      "hints": [
+        "Start from the YAML in the instructions.",
+        "The pod must keep running, so its command ends with a `sleep`.",
+        "Save it as `k8s/hello-pod.yaml`, then `kubectl apply -f k8s/hello-pod.yaml`."
+      ],
+      "open": [
+        "k8s/hello-pod.yaml"
+      ]
+    },
+    {
       "id": "image-pull",
       "title": "ImagePullBackOff",
       "open": [
@@ -27,6 +40,20 @@
         "The pod's Events (`kubectl describe pod`) say exactly what the kubelet tried to pull.",
         "Read the image tag in `k8s/web.yaml` letter by letter.",
         "Fix the tag to `nginx:1.27-alpine`, then `kubectl apply -f k8s/web.yaml`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "restart-policy",
+      "title": "When a container ends",
+      "kind": "learn",
+      "hints": [
+        "Set `restartPolicy: Never` in the pod's `spec`.",
+        "Or with one command: `kubectl run` with `--restart=Never`.",
+        "`kubectl -n shop run oneshot --image=busybox:1.36-musl --restart=Never -- echo done`."
+      ],
+      "open": [
+        "k8s/oneshot.yaml"
       ]
     },
     {
@@ -39,6 +66,17 @@
         "`kubectl -n shop logs deploy/api --previous` shows the crashed container's last words.",
         "The Deployment reads `GREETING` from a ConfigMap key. Does that key exist in the ConfigMap?",
         "`optional: true` hides a missing key: the variable is simply not set. Make the key names match."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "node-capacity",
+      "title": "What the node can hold",
+      "kind": "learn",
+      "hints": [
+        "`kubectl describe node` has an Allocatable section.",
+        "Copy the memory value with its unit.",
+        "`kubectl get nodes -o jsonpath='{.items[0].status.allocatable.memory}'`."
       ]
     },
     {
@@ -51,6 +89,17 @@
         "The pod's event starts with `0/1 nodes are available:` and says which resource is short.",
         "`kubectl describe node` shows the node's Allocatable CPU and memory.",
         "A loop that sleeps for 30 seconds at a time needs a few millicores (`50m`) and a few MiB (`32Mi`)."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "endpoints",
+      "title": "Who gets traffic",
+      "kind": "learn",
+      "hints": [
+        "`kubectl -n shop get endpoints web`.",
+        "Count the addresses in the ENDPOINTS column.",
+        "`kubectl -n shop get endpoints web -o jsonpath='{.subsets[*].addresses[*].ip}' | wc -w`."
       ]
     },
     {
@@ -63,7 +112,8 @@
         "`kubectl describe pod` shows `Readiness probe failed:` and the address it tried.",
         "Which port does nginx listen on? Compare it with `containerPort`.",
         "Point the probe's `port` at 80, then apply."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

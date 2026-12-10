@@ -1,0 +1,79 @@
+{
+  "id": "linux-users-and-permissions",
+  "version": 1,
+  "title": "Users and permissions",
+  "order": 2,
+  "level": "beginner",
+  "minutes": 35,
+  "track": "linux",
+  "image": "ubuntu:24.04",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 512,
+  "open": [
+    "README.md"
+  ],
+  "summary": "Users, groups and permission bits on a shared server: a backup that can't write, a team folder nobody can share, and a password everyone can read.",
+  "steps": [
+    {
+      "id": "users",
+      "title": "Users and groups",
+      "kind": "learn",
+      "hints": [
+        "`groupadd shop`.",
+        "`usermod -aG shop alice` (keep the `-a`).",
+        "Do the same for bob; `id alice` checks."
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "Permission bits",
+      "kind": "learn",
+      "hints": [
+        "`chown root:shop deploy.sh`.",
+        "Others get nothing: the last digit is 0.",
+        "`chmod 750 deploy.sh`."
+      ]
+    },
+    {
+      "id": "backup-denied",
+      "title": "The backup fails every night",
+      "kind": "fix",
+      "hints": [
+        "`su backup -c /lab/backup.sh` shows the error.",
+        "`ls -ld backups`: who may write there?",
+        "`chown backup backups`: not `chmod 777`."
+      ]
+    },
+    {
+      "id": "setgid",
+      "title": "Shared folders",
+      "kind": "learn",
+      "hints": [
+        "`mkdir shared && chown root:shop shared`.",
+        "`2` in front of the mode is setgid.",
+        "`chmod 2770 shared`."
+      ]
+    },
+    {
+      "id": "team-folder",
+      "title": "Bob can't edit the plan",
+      "kind": "fix",
+      "hints": [
+        "`ls -l team` shows plan.txt is alice:alice, 644.",
+        "The file needs group shop with group write; the folder needs setgid.",
+        "`chgrp shop team/plan.txt && chmod g+w team/plan.txt && chmod g+s team`."
+      ]
+    },
+    {
+      "id": "secret",
+      "title": "Anyone can read the database password",
+      "kind": "fix",
+      "hints": [
+        "`ls -l config/db.env`: 644 means everyone reads it.",
+        "Give the file to group shopapp, readable by the group only.",
+        "`chown root:shopapp config/db.env && chmod 640 config/db.env`."
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "id": "go-service-under-load",
-  "version": 1,
+  "version": 2,
   "track": "go",
   "title": "A service under load",
   "summary": "Production hardening for a Go HTTP service: server timeouts, connection reuse, client timeouts, and graceful shutdown on SIGTERM.",
   "level": "advanced",
-  "minutes": 40,
+  "minutes": 45,
   "order": 1,
   "image": "golang:1.24-bookworm",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "timeouts-explained",
+      "title": "How a client times out",
+      "kind": "learn",
+      "hints": [
+        "`go run ./learn/slowclient`, and wait a second.",
+        "Redirect its output into `notes/client-timeout.txt`.",
+        "The error mentions `Client.Timeout exceeded`."
+      ],
+      "open": [
+        "learn/slowclient/main.go"
+      ]
+    },
+    {
       "id": "server-timeouts",
       "title": "A thousand idle connections",
       "open": [
@@ -27,7 +40,8 @@
         "The `http.Server` has only `Addr` and `Handler`: every timeout is zero, which means none.",
         "`ReadHeaderTimeout` is the one that stops clients that never finish their headers.",
         "Add `ReadHeaderTimeout: 2 * time.Second`, and ideally `ReadTimeout`, `WriteTimeout` (longer than `/report` needs) and `IdleTimeout`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "connection-reuse",
@@ -39,7 +53,8 @@
         "`resp.Body` is never closed, and only its first line is read.",
         "The connection goes back to the pool only once the body is read to EOF and closed.",
         "Right after the error check: `defer func() { io.Copy(io.Discard, resp.Body); resp.Body.Close() }()` (and import `io`)."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "client-timeout",
@@ -51,7 +66,8 @@
         "`&http.Client{}` has no timeout.",
         "Set `Timeout` on the client: it covers the whole request, body included.",
         "`var client = &http.Client{Timeout: 2 * time.Second}` (and import `time`)."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "graceful-shutdown",
@@ -63,7 +79,8 @@
         "`log.Fatal(srv.ListenAndServe())` never returns, and nothing handles SIGTERM.",
         "Run `ListenAndServe` in a goroutine; in `main`, wait on `signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)`.",
         "When the context is done, call `srv.Shutdown` with a context that times out after ~10s. `ListenAndServe` then returns `http.ErrServerClosed`, which isn't an error."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

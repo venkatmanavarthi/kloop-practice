@@ -1,0 +1,93 @@
+{
+  "id": "linux-disks-and-networks",
+  "version": 1,
+  "title": "Disks and networks",
+  "order": 1,
+  "level": "advanced",
+  "minutes": 45,
+  "track": "linux",
+  "image": "ubuntu:24.04",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 512,
+  "privileged": true,
+  "open": [
+    "README.md"
+  ],
+  "summary": "A full disk, a deleted file that still uses space, a name that points at the old server, and a service only this machine can reach.",
+  "steps": [
+    {
+      "id": "df-du",
+      "title": "Disk space",
+      "kind": "learn",
+      "hints": [
+        "`du -sh /data/*`.",
+        "The biggest number wins.",
+        "`du -s /data/* | sort -n | tail -n 1`."
+      ]
+    },
+    {
+      "id": "disk-full",
+      "title": "No space left on device",
+      "kind": "fix",
+      "hints": [
+        "`df -h /data`, then `du -sh /data/*`.",
+        "Something in `/data/logs` is huge.",
+        "Empty the debug log: `: > /data/logs/debug.log` (or delete it)."
+      ]
+    },
+    {
+      "id": "deleted-open",
+      "title": "The disk is full, but nothing is using it",
+      "kind": "fix",
+      "hints": [
+        "`lsof +L1` lists deleted files that are still open.",
+        "Space comes back when the process holding the file closes it.",
+        "Stop the `tracer` process (or truncate its file through `/proc/<pid>/fd/<n>`)."
+      ]
+    },
+    {
+      "id": "names",
+      "title": "Names and addresses",
+      "kind": "learn",
+      "hints": [
+        "Add a line to `/etc/hosts`: address, then name.",
+        "`getent hosts inventory.internal` checks.",
+        "`echo '127.0.0.1 inventory.internal' >> /etc/hosts`."
+      ]
+    },
+    {
+      "id": "wrong-host",
+      "title": "The app can't reach its database",
+      "kind": "fix",
+      "hints": [
+        "`getent hosts db.internal`: where does it point?",
+        "`/etc/hosts` has a stale entry.",
+        "Drop the stale line and add `127.0.0.1 db.internal`: `grep -v db.internal /etc/hosts > /tmp/hosts && cat /tmp/hosts > /etc/hosts && echo \"127.0.0.1 db.internal\" >> /etc/hosts`."
+      ]
+    },
+    {
+      "id": "ports",
+      "title": "Listening sockets",
+      "kind": "learn",
+      "hints": [
+        "`nc -lk 9000 &` starts a listener.",
+        "Without an address, nc listens on all of them.",
+        "`ss -ltn` should show `0.0.0.0:9000`."
+      ]
+    },
+    {
+      "id": "loopback-only",
+      "title": "Other servers can't reach the API",
+      "kind": "fix",
+      "hints": [
+        "`ss -ltnp | grep 8080` shows the address.",
+        "It comes from `config/api.conf`.",
+        "Set `LISTEN=0.0.0.0:8080`, then `./services.sh`."
+      ],
+      "open": [
+        "config/api.conf"
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "id": "k8s-who-is-allowed",
-  "version": 1,
+  "version": 2,
   "track": "kubernetes",
   "title": "Who is allowed to do that",
   "summary": "RBAC on a real cluster: a CI ServiceAccount that can't deploy, a binding to the wrong subject, a monitoring agent with cluster-admin, and access to exactly one Secret.",
   "level": "advanced",
-  "minutes": 40,
+  "minutes": 50,
   "order": 3,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "rbac-basics",
+      "title": "Roles and bindings",
+      "kind": "learn",
+      "hints": [
+        "Three objects: a ServiceAccount, a Role and a RoleBinding.",
+        "The commands in the instructions create all three.",
+        "Check with `kubectl auth can-i list pods -n shop --as=system:serviceaccount:shop:reader`."
+      ],
+      "open": [
+        "k8s/reader.yaml"
+      ]
+    },
+    {
       "id": "ci-deployer",
       "title": "CI can't deploy",
       "open": [
@@ -28,7 +41,8 @@
         "The error names the verb, the resource and the API group: `deployments.apps`.",
         "A Role in namespace `shop` with `apiGroups: [\"apps\"]`, `resources: [\"deployments\"]` and verbs `get`, `list`, `watch`, `create`, `update`, `patch`.",
         "Then a RoleBinding in `shop` with `roleRef` to that Role and a subject `{kind: ServiceAccount, name: ci-deployer, namespace: shop}`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "subject",
@@ -40,6 +54,17 @@
         "Look at `subjects` in the RoleBinding.",
         "The subject's namespace is `default`: it grants access to `system:serviceaccount:default:ci-deployer`.",
         "Set the subject's `namespace: shop` and apply."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "list-permissions",
+      "title": "What can it do?",
+      "kind": "learn",
+      "hints": [
+        "`kubectl auth can-i --list -n shop --as=system:serviceaccount:shop:reader`.",
+        "Find the `pods` line; the verbs are in brackets.",
+        "`get,list,watch`."
       ]
     },
     {
@@ -52,7 +77,8 @@
         "Write a ClusterRole with `apiGroups: [\"\"]`, `resources: [\"pods\", \"nodes\"]`, `verbs: [\"get\", \"list\", \"watch\"]`, and a ClusterRoleBinding to the `monitor` ServiceAccount in `monitoring`.",
         "Removing `monitor-admin` from the file and applying leaves it in the cluster.",
         "`kubectl delete clusterrolebinding monitor-admin`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "one-secret",
@@ -64,7 +90,8 @@
         "Subjects can be groups: `{kind: Group, name: shop-devs, apiGroup: rbac.authorization.k8s.io}`.",
         "A Role rule with `resources: [\"secrets\"]`, `resourceNames: [\"api-config\"]`, `verbs: [\"get\"]`.",
         "No `list` or `watch`: those can't be limited by name."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

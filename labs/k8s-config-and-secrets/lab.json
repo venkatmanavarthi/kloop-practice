@@ -1,11 +1,11 @@
 {
   "id": "k8s-config-and-secrets",
-  "version": 1,
+  "version": 2,
   "track": "kubernetes",
   "title": "Config and Secrets",
   "summary": "How settings really reach a pod: base64 and invisible bytes, environment read once at start, Secrets bound to a namespace, and envFrom key names.",
   "level": "intermediate",
-  "minutes": 35,
+  "minutes": 45,
   "order": 3,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
@@ -18,6 +18,29 @@
   ],
   "steps": [
     {
+      "id": "configmap-basics",
+      "title": "ConfigMaps",
+      "kind": "learn",
+      "hints": [
+        "Create the ConfigMap with `kubectl create configmap ... --from-literal`.",
+        "The pod needs an `env` entry with `configMapKeyRef`, and a command that prints `$MESSAGE` and keeps running.",
+        "See the solution after two tries if the YAML fights you."
+      ],
+      "open": [
+        "k8s/greeter.yaml"
+      ]
+    },
+    {
+      "id": "secret-basics",
+      "title": "Secrets are encoded, not encrypted",
+      "kind": "learn",
+      "hints": [
+        "`kubectl -n shop get secret demo-login -o yaml` shows the encoded value.",
+        "`base64 -d` decodes it.",
+        "`kubectl -n shop get secret demo-login -o jsonpath='{.data.password}' | base64 -d`."
+      ]
+    },
+    {
       "id": "secret-newline",
       "title": "The password is wrong, but it's right",
       "open": [
@@ -27,7 +50,8 @@
         "The log says the password is 9 characters. `pg-9xT4k` is 8.",
         "`od -c` shows a `\\n` at the end: it was encoded with `echo`, not `echo -n`.",
         "Use `password: cGctOXhUNGs=`, or replace `data:` with `stringData:` and `password: \"pg-9xT4k\"`. Apply, then `kubectl -n shop rollout restart deploy/api`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "stale-config",
@@ -39,7 +63,8 @@
         "The pods were started before the ConfigMap changed.",
         "Replace the pods with a rolling update rather than deleting them all at once.",
         "`kubectl -n shop rollout restart deploy/api`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "cross-namespace",
@@ -52,7 +77,8 @@
         "The event says `secret \"payments-key\" not found`. `kubectl get secrets -A | grep payments`.",
         "The Secret is in the `payments` namespace. Copy its value into a Secret in `shop`.",
         "`kubectl -n shop create secret generic payments-key --from-literal=key=\"$(kubectl -n payments get secret payments-key -o jsonpath='{.data.key}' | base64 -d)\"`, then wait for the rollout (or restart it)."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "env-names",
@@ -65,7 +91,8 @@
         "`env` in the pod shows `log_level=debug`, lowercase.",
         "The api reads `$LOG_LEVEL`.",
         "Rename the key to `LOG_LEVEL` in `k8s/flags.yaml`, apply, and restart the api."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

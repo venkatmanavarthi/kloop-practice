@@ -1,11 +1,11 @@
 {
   "id": "k8s-scheduling-and-limits",
-  "version": 1,
+  "version": 2,
   "track": "kubernetes",
   "title": "Scheduling and limits",
   "summary": "Where pods run and what they may use: OOMKilled containers, a ResourceQuota that silently blocks pods, taints and tolerations, and node selectors.",
   "level": "advanced",
-  "minutes": 40,
+  "minutes": 50,
   "order": 4,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "requests-limits",
+      "title": "Requests and limits",
+      "kind": "learn",
+      "hints": [
+        "Guaranteed needs both CPU and memory set in limits.",
+        "Requests must equal limits (or be left out: they default to the limits).",
+        "Set `limits: {cpu: 50m, memory: 32Mi}` and the same requests."
+      ],
+      "open": [
+        "k8s/sized.yaml"
+      ]
+    },
+    {
       "id": "oom",
       "title": "OOMKilled",
       "open": [
@@ -27,7 +40,8 @@
         "Last State says `Terminated`, reason `OOMKilled`, exit code 137.",
         "Each batch puts 48 MB in `/dev/shm`, and that counts against the container's memory.",
         "Set the request and limit to `128Mi`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "quota",
@@ -40,6 +54,17 @@
         "The ReplicaSet's events say `failed quota: shop-quota: must specify limits.memory, requests.cpu, requests.memory`.",
         "Every container needs those three, under `resources:`.",
         "Add `resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {memory: 32Mi}}` to the report container and apply."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "node-labels-taints",
+      "title": "Labels and taints on nodes",
+      "kind": "learn",
+      "hints": [
+        "`kubectl get nodes` gives the node name.",
+        "`kubectl label node <node> lab-zone=practice`.",
+        "`kubectl describe node | grep -i taints` shows `<none>` when there are none."
       ]
     },
     {
@@ -52,7 +77,8 @@
         "The scheduler says the node had an untolerated taint `{dedicated: batch}`.",
         "Tolerations go in the pod spec, next to `containers:`.",
         "Add `tolerations: [{key: dedicated, operator: Equal, value: batch, effect: NoSchedule}]` and apply."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "node-selector",
@@ -64,7 +90,8 @@
         "The scheduler says the node didn't match the pod's node affinity/selector.",
         "`kubectl get nodes --show-labels`: there's no `disktype` label.",
         "`kubectl label node <node-name> disktype=ssd` (`kubectl get nodes` for the name)."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

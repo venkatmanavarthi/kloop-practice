@@ -1,11 +1,11 @@
 {
   "id": "docker-compose-half-works",
-  "version": 1,
+  "version": 2,
   "track": "docker",
   "title": "Compose that half works",
   "summary": "A three-service app on Docker Compose: start order versus readiness, where variables really come from, bind mounts that hide the image, and scaling a service.",
   "level": "intermediate",
-  "minutes": 40,
+  "minutes": 55,
   "order": 3,
   "image": "docker:27-dind",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "first-compose",
+      "title": "Your first compose.yaml",
+      "kind": "learn",
+      "hints": [
+        "Start from the example in the instructions.",
+        "Run it from the folder: `cd hello && docker compose up -d`.",
+        "The container is named `hello-web-1` because the folder is `hello`."
+      ],
+      "open": [
+        "hello/compose.yaml"
+      ]
+    },
+    {
       "id": "readiness",
       "title": "Started isn't ready",
       "open": [
@@ -28,6 +41,20 @@
         "`docker compose logs api` says it can't connect: it ran before the database finished starting.",
         "Under `db`, add a `healthcheck:` whose `test` is `[\"CMD\", \"wget\", \"-q\", \"-O\", \"/dev/null\", \"http://localhost:5432/ready\"]`, with a short `interval` and enough `retries`.",
         "Under `api`, replace `depends_on: [db]` with `depends_on: {db: {condition: service_healthy}}`."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "variables",
+      "title": "Variables in compose.yaml",
+      "kind": "learn",
+      "hints": [
+        "Replace the host port with `${WEB_PORT}` in the `ports:` line.",
+        "Compose reads `hello/.env` automatically.",
+        "`- \"${WEB_PORT}:80\"`, `echo WEB_PORT=8091 > hello/.env`, then `docker compose up -d` in `hello/`."
+      ],
+      "open": [
+        "hello/compose.yaml"
       ]
     },
     {
@@ -41,6 +68,20 @@
         "The warning says `DB_PASSWORD` \"is not set. Defaulting to a blank string.\" Who is it looking in?",
         "`${DB_PASSWORD}` is substituted from the shell or `.env`, not from `api.env`. And `environment:` beats `env_file:`.",
         "Delete the `environment:` block from `api`: `env_file: api.env` already provides the password."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "mounts",
+      "title": "Mounting files into a service",
+      "kind": "learn",
+      "hints": [
+        "Create `hello/site/index.html` first.",
+        "Add `volumes: [\"./site:/www:ro\"]` to `web`, and serve `/www` (`-h /www`).",
+        "Then `docker compose up -d` in `hello/` recreates the container."
+      ],
+      "open": [
+        "hello/compose.yaml"
       ]
     },
     {
@@ -53,7 +94,8 @@
         "`ls web/site` on the host: it's an empty folder Docker created for the mount.",
         "The mount hides everything the image put in `/www`, including `cgi-bin/api`.",
         "Remove the `volumes:` block from `web` (or mount `./web/www`, which has the real site, and make sure `cgi-bin/api` is executable)."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "scale",
@@ -65,7 +107,8 @@
         "The error says port 8081 is already allocated: three containers can't all bind host port 8081.",
         "The website calls `http://api:8081`, the container port, over the Compose network. It never uses the published port.",
         "Remove the `ports:` block from `api`."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }

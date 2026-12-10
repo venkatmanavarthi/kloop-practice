@@ -1,0 +1,3 @@
+#!/bin/bash
+# "Makes thumbnails". In truth: spins on the CPU for 30 seconds, then exits.
+end=$((SECONDS + 30)); while [ $SECONDS -lt $end ]; do :; done

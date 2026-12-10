@@ -1,11 +1,11 @@
 {
   "id": "k8s-storage",
-  "version": 1,
+  "version": 2,
   "track": "kubernetes",
   "title": "Storage that keeps its data",
   "summary": "Data that outlives its pods: emptyDir versus PersistentVolumeClaims, a claim stuck Pending on a missing StorageClass, and a StatefulSet with a disk and a stable name per replica.",
   "level": "advanced",
-  "minutes": 45,
+  "minutes": 55,
   "order": 2,
   "image": "rancher/k3s:v1.31.4-k3s1",
   "workdir": "/lab",
@@ -18,6 +18,19 @@
   ],
   "steps": [
     {
+      "id": "pvc-basics",
+      "title": "Claim some storage",
+      "kind": "learn",
+      "hints": [
+        "Save the YAML as `k8s/notebook.yaml` and apply it.",
+        "Then `kubectl -n shop delete pod notebook` and apply the file again.",
+        "`kubectl -n shop exec notebook -- cat /data/visits.txt` shows both lines."
+      ],
+      "open": [
+        "k8s/notebook.yaml"
+      ]
+    },
+    {
       "id": "data-loss",
       "title": "Orders vanish on restart",
       "open": [
@@ -27,6 +40,17 @@
         "`emptyDir` is deleted with the pod. `kubectl get storageclass` shows `local-path` is the default.",
         "Create `k8s/db-pvc.yaml`: a PersistentVolumeClaim named `db-data`, `accessModes: [\"ReadWriteOnce\"]`, `resources.requests.storage: 100Mi`.",
         "In `k8s/db.yaml`, replace `emptyDir: {}` with `persistentVolumeClaim: {claimName: db-data}`. Apply both files."
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "storage-classes",
+      "title": "Storage classes",
+      "kind": "learn",
+      "hints": [
+        "`kubectl get storageclass` marks the default.",
+        "The RECLAIMPOLICY column has the policy.",
+        "Write `local-path` and `Delete`."
       ]
     },
     {
@@ -40,7 +64,8 @@
         "The claim's events say `storageclass.storage.k8s.io \"fast-ssd\" not found`.",
         "You can't change the class of an existing claim, and you can't delete a claim while a pod uses it. Scale the db to 0 first.",
         "`kubectl -n shop scale deploy db --replicas=0`, `kubectl -n shop delete pvc db-data-ssd`, set `storageClassName: local-path` in `k8s/db-pvc.yaml`, then `kubectl apply -f k8s/`."
-      ]
+      ],
+      "kind": "fix"
     },
     {
       "id": "statefulset",
@@ -52,7 +77,8 @@
         "Delete the Deployment and the Service first: `kubectl -n shop delete deploy/db svc/db`.",
         "The Service: same as before plus `clusterIP: None`. The StatefulSet: `serviceName: db`, `replicas: 2`, the same pod template, and no `volumes:` in it.",
         "Add `volumeClaimTemplates:` with one claim named `data` (the name the container's `volumeMounts` uses): `storageClassName: local-path`, `ReadWriteOnce`, `100Mi`."
-      ]
+      ],
+      "kind": "fix"
     }
   ]
 }
