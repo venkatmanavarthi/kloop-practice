@@ -2,13 +2,49 @@
   "format": 1,
   "labs": [
     {
+      "id": "docker-containers-wont-stay-up",
+      "version": 1,
+      "track": "docker",
+      "title": "Containers that won't stay up",
+      "path": "labs/docker-containers-wont-stay-up.json",
+      "sha256": "39f480c9ac718400d6b96fda86a72dd9ab4dc260ce037ad245d69d182d599c42",
+      "size": 17084
+    },
+    {
+      "id": "docker-image-you-would-ship",
+      "version": 1,
+      "track": "docker",
+      "title": "An image you'd ship",
+      "path": "labs/docker-image-you-would-ship.json",
+      "sha256": "1dc6a8f0ca032f1ddc841d52eb043e093554b5069381744bb0f029ab3b70beec",
+      "size": 15502
+    },
+    {
       "id": "go-inventory-wont-build",
       "version": 1,
       "track": "go",
       "title": "The inventory service won't build",
       "path": "labs/go-inventory-wont-build.json",
-      "sha256": "ca7a64482760e3d0537996252abe73f51181b14105b09cad4e0cbae752de6b42",
-      "size": 13072
+      "sha256": "1e4811d98671d8b47d8e102b0a4e2a4ef62d31a9d60e0365d621d98ff3eaf067",
+      "size": 13082
+    },
+    {
+      "id": "k8s-pods-that-wont-run",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Pods that won't run",
+      "path": "labs/k8s-pods-that-wont-run.json",
+      "sha256": "e26ec4dc4b3d9456e6e6de61a40f50da6e20a0d95fc355c208ecb60ecff60fdf",
+      "size": 25953
+    },
+    {
+      "id": "k8s-service-gets-no-traffic",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "The Service that gets no traffic",
+      "path": "labs/k8s-service-gets-no-traffic.json",
+      "sha256": "124c5ae7f0518a2f6e5f21db8f4567db1bc234dd25884f3f226d8f99c947c0ac",
+      "size": 27650
     },
     {
       "id": "python-app-wont-start",
@@ -16,8 +52,8 @@
       "track": "python",
       "title": "The app that won't start",
       "path": "labs/python-app-wont-start.json",
-      "sha256": "ff17e2a6d0bf49c05ac396db09db09551428a5445adfafc2fcc20deca3a0cdbe",
-      "size": 7870
+      "sha256": "8e4dbd20834d734492a02ab0905e5486ca15b58da610f1e04a4d7a30184e9ae7",
+      "size": 7880
     },
     {
       "id": "python-tests-pass-on-my-machine",
@@ -25,8 +61,8 @@
       "track": "python",
       "title": "Tests pass on my machine",
       "path": "labs/python-tests-pass-on-my-machine.json",
-      "sha256": "105ac61fca7be011b35278f6043b5624aef1b7f2c879499ae7c39eb5c7f10e7a",
-      "size": 12457
+      "sha256": "d38de3258e428d0d2979e0c46ea9d35f397a5e208097bd4eca2ed8c529e2b5ca",
+      "size": 12467
     }
   ]
 }

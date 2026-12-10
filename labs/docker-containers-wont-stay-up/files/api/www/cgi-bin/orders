@@ -1,0 +1,5 @@
+#!/bin/sh
+. /etc/shop/api.conf
+echo "Content-Type: application/json"
+echo
+wget -qO- -T 3 "$DB_URL/orders.json" 2>&1 || echo "{\"error\": \"can't reach the orders db at $DB_URL\"}"

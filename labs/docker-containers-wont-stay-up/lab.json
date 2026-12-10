@@ -1,0 +1,70 @@
+{
+  "id": "docker-containers-wont-stay-up",
+  "version": 1,
+  "track": "docker",
+  "title": "Containers that won't stay up",
+  "summary": "A two-container shop misbehaves at runtime. Fix a port nobody can reach, a restart loop, containers that can't find each other, and data lost on every deploy.",
+  "level": "intermediate",
+  "minutes": 40,
+  "image": "docker:27-dind",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 2048,
+  "open": [
+    "run.sh"
+  ],
+  "steps": [
+    {
+      "id": "listen-address",
+      "title": "Running, but nobody can connect",
+      "open": [
+        "run.sh",
+        "api/start.sh"
+      ],
+      "hints": [
+        "Inside the container it works (`docker exec api wget -qO- localhost:8080/health`). Outside it doesn't. What's different about where the request comes from?",
+        "`docker logs api` prints the address it listens on.",
+        "Listening on `0.0.0.0` means every interface, including the one the published port forwards to."
+      ]
+    },
+    {
+      "id": "restart-loop",
+      "title": "Up, down, up, down",
+      "open": [
+        "run.sh"
+      ],
+      "hints": [
+        "`docker logs api` shows what the process says just before it exits.",
+        "The API reads `/etc/shop/api.conf`. Where does `run.sh` mount the config folder?",
+        "The part after the colon in `-v host:container` is the path inside the container."
+      ]
+    },
+    {
+      "id": "container-dns",
+      "title": "bad address 'db'",
+      "open": [
+        "run.sh"
+      ],
+      "hints": [
+        "`docker network ls` and `docker inspect api` show which network each container is on.",
+        "The default bridge network has no DNS for container names. A network you create does.",
+        "`docker network create shop`, then start both containers with `--network shop`."
+      ]
+    },
+    {
+      "id": "lost-data",
+      "title": "Yesterday's orders are gone",
+      "open": [
+        "run.sh",
+        "db/start.sh"
+      ],
+      "hints": [
+        "`docker rm -f` deletes the container and everything written inside it.",
+        "Where does the database keep its data? Look at `db/start.sh`.",
+        "A named volume (`-v shop-data:/data`) outlives the containers that use it."
+      ]
+    }
+  ]
+}

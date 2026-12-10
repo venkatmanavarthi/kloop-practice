@@ -60,7 +60,7 @@ for (const name of dirs) {
     }),
   );
 
-  const bundle = JSON.stringify({ format: FORMAT, lab, setup: await text(join(dir, "setup.sh")), steps, files });
+  const bundle = JSON.stringify({ format: FORMAT, lab, setup: await text(join(dir, "setup.sh")), boot: await text(join(dir, "boot.sh")), steps, files });
   const sha256 = createHash("sha256").update(bundle).digest("hex");
   await writeFile(join(out, "labs", `${name}.json`), bundle);
   catalog.push({ id: lab.id, version: lab.version, track: lab.track, title: lab.title, path: `labs/${name}.json`, sha256, size: Buffer.byteLength(bundle) });

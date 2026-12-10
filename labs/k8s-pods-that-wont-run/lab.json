@@ -1,0 +1,68 @@
+{
+  "id": "k8s-pods-that-wont-run",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Pods that won't run",
+  "summary": "A small shop on a real Kubernetes cluster. Work through the four classic failures: ImagePullBackOff, CrashLoopBackOff, Pending, and a pod that never becomes Ready.",
+  "level": "intermediate",
+  "minutes": 45,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/web.yaml"
+  ],
+  "steps": [
+    {
+      "id": "image-pull",
+      "title": "ImagePullBackOff",
+      "open": [
+        "k8s/web.yaml"
+      ],
+      "hints": [
+        "The pod's Events (`kubectl describe pod`) say exactly what the kubelet tried to pull.",
+        "Read the image tag in `k8s/web.yaml` letter by letter.",
+        "Fix the tag to `nginx:1.27-alpine`, then `kubectl apply -f k8s/web.yaml`."
+      ]
+    },
+    {
+      "id": "crash-loop",
+      "title": "CrashLoopBackOff",
+      "open": [
+        "k8s/api.yaml"
+      ],
+      "hints": [
+        "`kubectl -n shop logs deploy/api --previous` shows the crashed container's last words.",
+        "The Deployment reads `GREETING` from a ConfigMap key. Does that key exist in the ConfigMap?",
+        "`optional: true` hides a missing key: the variable is simply not set. Make the key names match."
+      ]
+    },
+    {
+      "id": "pending",
+      "title": "Pending forever",
+      "open": [
+        "k8s/worker.yaml"
+      ],
+      "hints": [
+        "The pod's event starts with `0/1 nodes are available:` and says which resource is short.",
+        "`kubectl describe node` shows the node's Allocatable CPU and memory.",
+        "A loop that sleeps for 30 seconds at a time needs a few millicores (`50m`) and a few MiB (`32Mi`)."
+      ]
+    },
+    {
+      "id": "readiness",
+      "title": "Running, but never Ready",
+      "open": [
+        "k8s/web.yaml"
+      ],
+      "hints": [
+        "`kubectl describe pod` shows `Readiness probe failed:` and the address it tried.",
+        "Which port does nginx listen on? Compare it with `containerPort`.",
+        "Point the probe's `port` at 80, then apply."
+      ]
+    }
+  ]
+}

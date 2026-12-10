@@ -1,0 +1,68 @@
+{
+  "id": "k8s-service-gets-no-traffic",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "The Service that gets no traffic",
+  "summary": "A storefront can't reach its catalog API across namespaces. Fix a selector, a targetPort, DNS between namespaces with stale config, and a zero-trust NetworkPolicy.",
+  "level": "advanced",
+  "minutes": 50,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/catalog.yaml"
+  ],
+  "steps": [
+    {
+      "id": "selector",
+      "title": "A Service with no endpoints",
+      "open": [
+        "k8s/catalog.yaml"
+      ],
+      "hints": [
+        "`kubectl -n catalog get endpoints catalog` is empty: the Service matches no ready pod.",
+        "`kubectl -n catalog get pods --show-labels` shows the pods' real labels. What does the Service's selector ask for?",
+        "Make `spec.selector` in the Service match the pod template's labels (`app: catalog`)."
+      ]
+    },
+    {
+      "id": "target-port",
+      "title": "Endpoints, but connection refused",
+      "open": [
+        "k8s/catalog.yaml"
+      ],
+      "hints": [
+        "The endpoints list pod IPs with a port. Is anything listening on that port in the pod?",
+        "The container runs `httpd -p 8080` and declares `containerPort: 8080`.",
+        "Keep `port: 80` and set `targetPort: 8080`."
+      ]
+    },
+    {
+      "id": "cross-namespace",
+      "title": "Can't resolve \"catalog\"",
+      "open": [
+        "k8s/frontend.yaml"
+      ],
+      "hints": [
+        "`nslookup catalog` from the storefront searches `web.svc.cluster.local` first. Is there a catalog Service in `web`?",
+        "`catalog.catalog` (Service.namespace) or the full `catalog.catalog.svc.cluster.local` both work from any namespace.",
+        "After applying the ConfigMap, `kubectl -n web rollout restart deploy/frontend` gives the pods the new value."
+      ]
+    },
+    {
+      "id": "network-policy",
+      "title": "Zero trust, zero traffic",
+      "open": [
+        "k8s/netpol.yaml"
+      ],
+      "hints": [
+        "Add a second NetworkPolicy in namespace `catalog` that selects the catalog pods and lists an `ingress.from`.",
+        "To match pods in another namespace, put `namespaceSelector` (on the label `kubernetes.io/metadata.name: web`) and `podSelector` in the **same** `from` entry. Two separate entries mean OR, which lets in far more.",
+        "Policies see traffic after the Service has translated the port, so allow the pod's port, 8080, not the Service's 80."
+      ]
+    }
+  ]
+}
