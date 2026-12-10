@@ -1,0 +1,4 @@
+#!/bin/sh
+# edge HOST [PATH]: what the edge (Traefik, port 80) answers for that host and path.
+[ -n "$1" ] || { echo "usage: ./edge HOST [PATH]"; exit 2; }
+wget -qSO- -T 5 --header "Host: $1" "http://127.0.0.1${2:-/}" 2>&1 | grep -v '^  [A-Z][a-z-]*: '

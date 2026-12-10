@@ -1,0 +1,9 @@
+# Defaults: a single dev instance.
+replicaCount: 1
+image:
+  repository: busybox
+  tag: 1.36-musl
+banner: "dev build"
+resources:
+  requests: {cpu: 10m, memory: 8Mi}
+  limits: {memory: 32Mi}

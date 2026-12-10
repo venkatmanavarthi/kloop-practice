@@ -1,0 +1,70 @@
+{
+  "id": "k8s-autoscaling",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Autoscaling with the HPA",
+  "summary": "Scale a Deployment on CPU with a HorizontalPodAutoscaler: the requests it measures against, the replicas field that fights it, scale-down behaviour, and two autoscalers on one Deployment.",
+  "level": "advanced",
+  "minutes": 45,
+  "order": 6,
+  "image": "rancher/k3s:v1.33.6-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": ["README.md", "k8s/api.yaml"],
+  "steps": [
+    {
+      "id": "hpa-basics",
+      "title": "Scale on CPU",
+      "kind": "learn",
+      "open": ["k8s/api-hpa.yaml"],
+      "hints": [
+        "`kubectl -n shop top pods` shows what each api pod uses; its request is 50m.",
+        "An `autoscaling/v2` HPA has `scaleTargetRef` (apiVersion apps/v1, kind Deployment, name api), `minReplicas`, `maxReplicas` and `metrics`.",
+        "`metrics: [{type: Resource, resource: {name: cpu, target: {type: Utilization, averageUtilization: 50}}}]`."
+      ]
+    },
+    {
+      "id": "missing-requests",
+      "title": "cpu: <unknown>",
+      "open": ["k8s/search.yaml"],
+      "hints": [
+        "`kubectl -n shop describe hpa search`: the condition says `missing request for cpu`.",
+        "Utilization is a percentage of the container's CPU request. No request, no percentage.",
+        "Give the search container `resources: {requests: {cpu: 50m, memory: 16Mi}}` and apply."
+      ]
+    },
+    {
+      "id": "replicas-field",
+      "title": "Every deploy drops to one pod",
+      "open": ["k8s/api.yaml"],
+      "hints": [
+        "Look at `spec.replicas` in `k8s/api.yaml`, and at what the HPA had set before the deploy.",
+        "Once an HPA owns a Deployment's replica count, the manifest shouldn't set one.",
+        "Delete the `replicas:` line from `k8s/api.yaml` and apply it."
+      ]
+    },
+    {
+      "id": "scale-behavior",
+      "title": "Scaling down gently",
+      "kind": "learn",
+      "open": ["k8s/api-hpa.yaml"],
+      "hints": [
+        "`behavior` sits in the HPA's spec, next to `metrics`.",
+        "`scaleDown: {stabilizationWindowSeconds: 120, policies: [{type: Pods, value: 1, periodSeconds: 60}]}`."
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "title": "The autoscaler stopped scaling",
+      "open": ["k8s/api-hpa.yaml", "k8s/api-memory-hpa.yaml"],
+      "hints": [
+        "`kubectl -n shop describe hpa api`: ScalingActive is False. Read the reason.",
+        "`kubectl -n shop get hpa`: two HPAs point at the same Deployment.",
+        "One HPA can watch several metrics: move the memory metric into the api HPA, then delete api-memory."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+# The shop's services.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  namespace: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: checkout}
+  template:
+    metadata:
+      labels: {app: checkout}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: checkout
+          image: busybox:1.36-musl
+          command: ["sh", "-c", "echo checkout: ready && exec sleep infinity"]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {memory: 32Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  namespace: shop
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: payments}
+  template:
+    metadata:
+      labels: {app: payments}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: payments
+          image: busybox:1.36-musl
+          command: ["sh", "-c", "echo payments: ready && exec sleep infinity"]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {memory: 32Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search
+  namespace: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: search}
+  template:
+    metadata:
+      labels: {app: search}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: search
+          image: busybox:1.36-musl
+          command: ["sh", "-c", "echo search: ready && exec sleep infinity"]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {memory: 32Mi}
+---
+# Session cache: keeps sessions in an emptyDir, which is lost whenever the pod moves.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sessions
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: sessions}
+  template:
+    metadata:
+      labels: {app: sessions}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: sessions
+          image: busybox:1.36-musl
+          command: ["sh", "-c", "echo sessions: ready && exec sleep infinity"]
+          volumeMounts: [{name: cache, mountPath: /cache}]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {memory: 32Mi}
+      volumes:
+        - {name: cache, emptyDir: {}}

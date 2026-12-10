@@ -1,0 +1,79 @@
+{
+  "id": "k8s-node-maintenance",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Draining a node without an outage",
+  "summary": "Take a node out for maintenance and bring it back: cordon, drain and uncordon, then PodDisruptionBudgets that block a drain, protect nothing, or get stuck on pods that were already broken.",
+  "level": "advanced",
+  "minutes": 50,
+  "order": 7,
+  "image": "rancher/k3s:v1.33.6-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": ["README.md", "k8s/shop.yaml"],
+  "steps": [
+    {
+      "id": "drain-basics",
+      "title": "Cordon, drain, uncordon",
+      "kind": "learn",
+      "hints": [
+        "`kubectl get nodes` gives the node's name.",
+        "Drain refuses pods with emptyDir data unless you pass `--delete-emptydir-data`: that data is lost anyway when the pod moves.",
+        "`kubectl drain <node> --ignore-daemonsets --delete-emptydir-data`, then `kubectl uncordon <node>`."
+      ]
+    },
+    {
+      "id": "left-cordoned",
+      "title": "The release that never finishes",
+      "hints": [
+        "`kubectl -n shop get pods`: the new checkout pod is Pending. `describe` it.",
+        "`kubectl get nodes`: STATUS says `SchedulingDisabled`.",
+        "`kubectl uncordon <node>`."
+      ]
+    },
+    {
+      "id": "pdb-basics",
+      "title": "Disruption budgets",
+      "kind": "learn",
+      "open": ["k8s/budgets.yaml"],
+      "hints": [
+        "A PodDisruptionBudget (`policy/v1`) has a `selector` and either `minAvailable` or `maxUnavailable`.",
+        "`maxUnavailable: 1` with `selector: {matchLabels: {app: checkout}}`.",
+        "`kubectl -n shop get pdb`: ALLOWED DISRUPTIONS should be 1."
+      ]
+    },
+    {
+      "id": "pdb-blocks-drain",
+      "title": "The drain that never finishes",
+      "open": ["k8s/budgets.yaml"],
+      "hints": [
+        "`kubectl -n shop get pdb payments`: ALLOWED DISRUPTIONS is 0, and will stay 0.",
+        "With 2 replicas and `minAvailable: 2`, no pod may ever be evicted.",
+        "Use `maxUnavailable: 1` for payments, apply, and leave the node uncordoned."
+      ]
+    },
+    {
+      "id": "pdb-selector",
+      "title": "A budget that protects nothing",
+      "open": ["k8s/budgets.yaml"],
+      "hints": [
+        "`kubectl -n shop describe pdb search`: how many pods does it count?",
+        "Compare the PDB's selector with `kubectl -n shop get pods --show-labels`.",
+        "Make the selector `app: search`."
+      ]
+    },
+    {
+      "id": "unhealthy-pods",
+      "title": "Stuck on pods that were already down",
+      "open": ["k8s/budgets.yaml"],
+      "hints": [
+        "Two ledger pods aren't Ready. The budget counts them as already disrupted, so nothing may be evicted, not even them.",
+        "`unhealthyPodEvictionPolicy` decides whether unready pods may be evicted regardless of the budget.",
+        "Add `unhealthyPodEvictionPolicy: AlwaysAllow` to the ledger PDB's spec and apply."
+      ]
+    }
+  ]
+}

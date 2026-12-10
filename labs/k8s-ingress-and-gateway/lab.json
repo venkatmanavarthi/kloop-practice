@@ -1,0 +1,81 @@
+{
+  "id": "k8s-ingress-and-gateway",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Traffic from outside: Ingress and Gateway API",
+  "summary": "Get HTTP traffic from the edge to the right Service: Ingress hosts, classes and path types, then Gateway API Gateways, HTTPRoutes, allowed namespaces and ReferenceGrants.",
+  "level": "advanced",
+  "minutes": 60,
+  "order": 5,
+  "image": "rancher/k3s:v1.33.6-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": ["README.md", "k8s/shop.yaml"],
+  "steps": [
+    {
+      "id": "host-routing",
+      "title": "Route a host to a Service",
+      "kind": "learn",
+      "open": ["k8s/ingress.yaml"],
+      "hints": [
+        "An Ingress rule has a `host`, and under `http.paths` a `path`, a `pathType` and a `backend.service` (name and port).",
+        "The backend port is the Service's port (80), not the container's.",
+        "`./edge shop.example /` shows what the edge returns, with the status line."
+      ]
+    },
+    {
+      "id": "ingress-class",
+      "title": "Applied, but the edge says 404",
+      "open": ["k8s/api-ingress.yaml"],
+      "hints": [
+        "`kubectl -n shop get ingress`: compare the CLASS and ADDRESS columns of `shop` and `api`.",
+        "`kubectl get ingressclass` lists the controllers this cluster runs.",
+        "Set `ingressClassName: traefik` (or remove the line: traefik is the default class) and apply."
+      ]
+    },
+    {
+      "id": "path-type",
+      "title": "The storefront's 404 on /api/orders",
+      "open": ["k8s/ingress.yaml"],
+      "hints": [
+        "`./edge shop.example /api/orders` comes back from the storefront, not the api.",
+        "`Exact` matches only `/api` itself. `/api/orders` falls through to the `/` rule.",
+        "Make the `/api` path `pathType: Prefix` and apply."
+      ]
+    },
+    {
+      "id": "gateway",
+      "title": "Gateways and HTTPRoutes",
+      "kind": "learn",
+      "open": ["k8s/gateway.yaml"],
+      "hints": [
+        "The Gateway names `gatewayClassName: traefik` and one listener: `{name: web, protocol: HTTP, port: 8000}`.",
+        "The HTTPRoute's `parentRefs` names the Gateway; its `rules[].backendRefs` names the Service and port.",
+        "`kubectl -n shop describe httproute www` shows whether the Gateway accepted it."
+      ]
+    },
+    {
+      "id": "allowed-routes",
+      "title": "Route not accepted",
+      "open": ["k8s/gateway.yaml", "k8s/orders.yaml"],
+      "hints": [
+        "`kubectl -n orders describe httproute orders`: the condition says `NotAllowedByListeners`.",
+        "A listener accepts routes from its own namespace unless `allowedRoutes` says otherwise.",
+        "Label the namespaces (`kubectl label ns orders gateway-access=shop`, and `shop` too) and give the listener `allowedRoutes: {namespaces: {from: Selector, selector: {matchLabels: {gateway-access: shop}}}}`."
+      ]
+    },
+    {
+      "id": "reference-grant",
+      "title": "500 on /reviews",
+      "open": ["k8s/www-route.yaml"],
+      "hints": [
+        "`kubectl -n shop describe httproute www`: `ResolvedRefs` is False, reason `RefNotPermitted`.",
+        "A route may only send traffic to a Service in another namespace if that namespace allows it with a ReferenceGrant.",
+        "In `reviews`, create a ReferenceGrant `from: [{group: gateway.networking.k8s.io, kind: HTTPRoute, namespace: shop}]`, `to: [{group: \"\", kind: Service}]`."
+      ]
+    }
+  ]
+}

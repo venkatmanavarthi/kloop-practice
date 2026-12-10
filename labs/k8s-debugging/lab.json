@@ -1,0 +1,59 @@
+{
+  "id": "k8s-debugging",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Debugging pods with no shell",
+  "summary": "Debug containers that have no shell and pods that crash before you can look: ephemeral containers with kubectl debug, process namespaces, non-root pods, and debug copies.",
+  "level": "advanced",
+  "minutes": 45,
+  "order": 9,
+  "image": "rancher/k3s:v1.33.6-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": ["README.md", "k8s/pricing.yaml"],
+  "steps": [
+    {
+      "id": "ephemeral",
+      "title": "A shell for a pod that has none",
+      "kind": "learn",
+      "hints": [
+        "`kubectl -n shop exec deploy/pricing -- sh` fails: the image has no shell.",
+        "`kubectl -n shop debug -it <pod> --image=busybox:1.36-musl --target=pricing --profile=general -- sh` adds a container that shares the app's processes (`general` lets it look inside them).",
+        "The app is PID 1 in the debug container's view: its files are under `/proc/1/root/`, so the token is `/proc/1/root/run/pricing/token`."
+      ]
+    },
+    {
+      "id": "listening-port",
+      "title": "Connection refused, and no netstat",
+      "open": ["k8s/pricing.yaml"],
+      "hints": [
+        "`kubectl -n shop exec deploy/shopper -- wget -qO- http://pricing` is refused. The Service has endpoints, so the pod is selected.",
+        "A debug container shares the pod's network: `netstat -tln` in it shows what the app really listens on.",
+        "Set the Service's `targetPort` to the port the app listens on and apply."
+      ]
+    },
+    {
+      "id": "non-root",
+      "title": "The debug container won't start",
+      "open": ["k8s/pricing.yaml"],
+      "hints": [
+        "`kubectl -n shop get pod <pod> -o jsonpath='{.status.ephemeralContainerStatuses}'`, or `describe`: CreateContainerConfigError.",
+        "The pod says `runAsNonRoot: true`; busybox runs as root unless told otherwise. To read `/proc/1/root`, you also need to be the app's user.",
+        "Write `securityContext: {runAsUser: 65532}` to a file and pass it with `kubectl debug --profile=general --custom=FILE`."
+      ]
+    },
+    {
+      "id": "debug-copy",
+      "title": "Crashes before you can look",
+      "open": ["k8s/ledger.yaml"],
+      "hints": [
+        "The container exits within a second and logs nothing: there's never a running container to exec into or attach to.",
+        "`kubectl -n shop debug <pod> --copy-to=ledger-debug --container=ledger -- sleep 1d` makes a copy that stays up; then `kubectl -n shop exec -it ledger-debug -- sh` and run `sh /app/start.sh` by hand, then `cat /tmp/ledger.log`.",
+        "Compare the file the start script opens with what the ConfigMap volume provides. Fix k8s/ledger.yaml, apply, and delete ledger-debug."
+      ]
+    }
+  ]
+}

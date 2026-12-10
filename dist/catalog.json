@@ -101,6 +101,15 @@
       "size": 25398
     },
     {
+      "id": "k8s-autoscaling",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Autoscaling with the HPA",
+      "path": "labs/k8s-autoscaling.json",
+      "sha256": "132e191a8d5c661d7fdf5e23a7e25e66b25c507dbd74030a4cef7b77cd51a3bd",
+      "size": 23781
+    },
+    {
       "id": "k8s-config-and-secrets",
       "version": 2,
       "track": "kubernetes",
@@ -108,6 +117,15 @@
       "path": "labs/k8s-config-and-secrets.json",
       "sha256": "af37b9a8f01c4d9af3de4dde2feb760e0bd7ff3f8cc920b74f790ba8bb308fa8",
       "size": 31218
+    },
+    {
+      "id": "k8s-debugging",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Debugging pods with no shell",
+      "path": "labs/k8s-debugging.json",
+      "sha256": "966de1c25f51a0309d7e59f92c6102a05270adfb0832eae6fb0d9b57305906c1",
+      "size": 23218
     },
     {
       "id": "k8s-first-steps",
@@ -119,6 +137,24 @@
       "size": 28555
     },
     {
+      "id": "k8s-helm",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Shipping with Helm",
+      "path": "labs/k8s-helm.json",
+      "sha256": "6711221d8a1b3c2f95b609e19a831fa83ec379e753de37d86042a7eaa45c0772",
+      "size": 27972
+    },
+    {
+      "id": "k8s-ingress-and-gateway",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Traffic from outside: Ingress and Gateway API",
+      "path": "labs/k8s-ingress-and-gateway.json",
+      "sha256": "b57e7dc5af9fbce09166d5b837e186ff24db3313a961d4e5d9d471ae9fb27c9f",
+      "size": 32723
+    },
+    {
       "id": "k8s-jobs-and-init",
       "version": 2,
       "track": "kubernetes",
@@ -126,6 +162,15 @@
       "path": "labs/k8s-jobs-and-init.json",
       "sha256": "a1f956f3341bc5465b1313e99fcf5d5f7e361eb794a7f3927efc5e01aa3e1e71",
       "size": 35384
+    },
+    {
+      "id": "k8s-node-maintenance",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Draining a node without an outage",
+      "path": "labs/k8s-node-maintenance.json",
+      "sha256": "c13b9d418735fac09a2acfde22f2df235f6ae23ee8c3f2af4fca9bd27df65d04",
+      "size": 32510
     },
     {
       "id": "k8s-pods-that-wont-run",

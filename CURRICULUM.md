@@ -42,6 +42,10 @@ Every lab below is written and verified against a real environment. Each track r
 
 ## Kubernetes
 
+The labs from Ingress onwards run k3s v1.33, whose bundled Traefik serves both Ingress and the
+Gateway API; the autoscaling lab keeps k3s's metrics-server; the Helm lab installs the `helm`
+binary from the `alpine/helm` image.
+
 | Lab | Level | Steps (L = learn, F = fix) |
 | --- | --- | --- |
 | First steps with kubectl | Beginner | L: Look around the cluster, L: Three copies for the sale, L: Release version 2.0, F: One address for three pods, F: The pod nobody manages |
@@ -53,6 +57,11 @@ Every lab below is written and verified against a real environment. Each track r
 | Storage that keeps its data | Advanced | L: Claim some storage, F: Orders vanish on restart, L: Storage classes, F: Stuck in Pending, F: Two databases, two disks |
 | Who is allowed to do that | Advanced | L: Roles and bindings, F: CI can't deploy, F: Forbidden again, L: What can it do?, F: The monitoring agent is cluster-admin, F: One Secret, not all of them |
 | Scheduling and limits | Advanced | L: Requests and limits, F: OOMKilled, F: A Deployment with no pods, L: Labels and taints on nodes, F: Reserved for batch work, F: Only on SSD nodes |
+| Traffic from outside: Ingress and Gateway API | Advanced | L: Route a host to a Service, F: Applied, but the edge says 404, F: The storefront's 404 on /api/orders, L: Gateways and HTTPRoutes, F: Route not accepted, F: 500 on /reviews |
+| Autoscaling with the HPA | Advanced | L: Scale on CPU, F: cpu: <unknown>, F: Every deploy drops to one pod, L: Scaling down gently, F: The autoscaler stopped scaling |
+| Draining a node without an outage | Advanced | L: Cordon, drain, uncordon, F: The release that never finishes, L: Disruption budgets, F: The drain that never finishes, F: A budget that protects nothing, F: Stuck on pods that were already down |
+| Shipping with Helm | Advanced | L: Install a chart, L: Values for production, F: One pod and a dev banner, F: The upgrade that won't render, F: A bad release, F: Helm won't take it over |
+| Debugging pods with no shell | Advanced | L: A shell for a pod that has none, F: Connection refused, and no netstat, F: The debug container won't start, F: Crashes before you can look |
 
 ## Python
 
@@ -74,6 +83,5 @@ Every lab below is written and verified against a real environment. Each track r
 ## Next
 
 Candidates for later: an incident capstone per track (several faults at once, from earlier labs, no
-step-by-step guidance); Linux systemd, cron and TLS; Docker registries and multi-arch builds;
-Kubernetes Ingress, HPA, PodDisruptionBudgets and Helm; Go profiling with pprof; Python packaging
+step-by-step guidance); Linux systemd, cron and TLS; Docker registries and multi-arch builds; Go profiling with pprof; Python packaging
 and memory profiling.

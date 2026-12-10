@@ -1,0 +1,78 @@
+{
+  "id": "k8s-helm",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Shipping with Helm",
+  "summary": "Install and upgrade a chart with per-environment values, then the Helm failures that bite in production: upgrades that drop your values, templates that don't render, bad releases to roll back, and resources Helm won't take over.",
+  "level": "advanced",
+  "minutes": 50,
+  "order": 8,
+  "image": "rancher/k3s:v1.33.6-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": ["README.md", "charts/shop/values.yaml", "charts/shop/templates/deployment.yaml"],
+  "steps": [
+    {
+      "id": "install",
+      "title": "Install a chart",
+      "kind": "learn",
+      "hints": [
+        "`helm template shop charts/shop` prints what would be applied, without applying it.",
+        "`helm install RELEASE CHART -n NAMESPACE`.",
+        "`helm install shop charts/shop -n shop`, then `helm -n shop list`."
+      ]
+    },
+    {
+      "id": "values",
+      "title": "Values for production",
+      "kind": "learn",
+      "open": ["values-prod.yaml"],
+      "hints": [
+        "`-f FILE` layers a values file over the chart's `values.yaml`.",
+        "`helm upgrade shop charts/shop -n shop -f values-prod.yaml`.",
+        "`helm -n shop get values shop` shows what you supplied."
+      ]
+    },
+    {
+      "id": "lost-values",
+      "title": "One pod and a dev banner",
+      "hints": [
+        "`helm -n shop history shop`, then `helm -n shop get values shop`: what did the last upgrade supply?",
+        "Each `helm upgrade` starts from the chart's defaults plus only what that command passes.",
+        "`helm upgrade shop charts/shop -n shop -f values-prod.yaml`."
+      ]
+    },
+    {
+      "id": "template-error",
+      "title": "The upgrade that won't render",
+      "open": ["charts/shop/templates/deployment.yaml"],
+      "hints": [
+        "`helm template shop charts/shop -f values-prod.yaml --debug` prints the rendered YAML even when it's broken.",
+        "Look at the lines under `resources:`: how far are they indented, compared to `resources:` itself?",
+        "`nindent` indents by its number of spaces: the keys under `resources:` (at 10) need 12. Then upgrade with `-f values-prod.yaml`."
+      ]
+    },
+    {
+      "id": "bad-release",
+      "title": "A bad release",
+      "hints": [
+        "`kubectl -n shop get pods`: some are in ImagePullBackOff. `helm -n shop history shop`.",
+        "`helm rollback RELEASE [REVISION]` re-applies an earlier revision, as a new revision.",
+        "`helm -n shop rollback shop` (to the one before)."
+      ]
+    },
+    {
+      "id": "ownership",
+      "title": "Helm won't take it over",
+      "open": ["charts/shop/templates/flags.yaml"],
+      "hints": [
+        "The upgrade error names the ConfigMap, and the label and annotations it's missing.",
+        "Helm adopts an existing object that carries `app.kubernetes.io/managed-by=Helm` and the annotations `meta.helm.sh/release-name` and `meta.helm.sh/release-namespace`.",
+        "`kubectl -n shop label cm shop-flags app.kubernetes.io/managed-by=Helm` and `kubectl -n shop annotate cm shop-flags meta.helm.sh/release-name=shop meta.helm.sh/release-namespace=shop`, then upgrade with `-f values-prod.yaml`."
+      ]
+    }
+  ]
+}
