@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "labs": [
+    {
+      "id": "go-inventory-wont-build",
+      "version": 1,
+      "track": "go",
+      "title": "The inventory service won't build",
+      "path": "labs/go-inventory-wont-build.json",
+      "sha256": "ca7a64482760e3d0537996252abe73f51181b14105b09cad4e0cbae752de6b42",
+      "size": 13072
+    },
+    {
+      "id": "python-app-wont-start",
+      "version": 1,
+      "track": "python",
+      "title": "The app that won't start",
+      "path": "labs/python-app-wont-start.json",
+      "sha256": "ff17e2a6d0bf49c05ac396db09db09551428a5445adfafc2fcc20deca3a0cdbe",
+      "size": 7870
+    },
+    {
+      "id": "python-tests-pass-on-my-machine",
+      "version": 1,
+      "track": "python",
+      "title": "Tests pass on my machine",
+      "path": "labs/python-tests-pass-on-my-machine.json",
+      "sha256": "105ac61fca7be011b35278f6043b5624aef1b7f2c879499ae7c39eb5c7f10e7a",
+      "size": 12457
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "go-inventory-wont-build",
+  "version": 1,
+  "track": "go",
+  "title": "The inventory service won't build",
+  "summary": "A small Go service stops building after a rename, deadlocks once it goes concurrent, and its report test fails at random. Fix all three.",
+  "level": "beginner",
+  "minutes": 25,
+  "image": "golang:1.24-bookworm",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 1024,
+  "open": [
+    "main.go",
+    "go.mod"
+  ],
+  "steps": [
+    {
+      "id": "module-path",
+      "title": "The build can't find its own packages",
+      "open": [
+        "go.mod",
+        "main.go"
+      ],
+      "hints": [
+        "Read the import path in the error. Where does Go think that package should come from?",
+        "The `module` line in `go.mod` has to be the start of every import path inside the module.",
+        "`head -1 go.mod` and `grep -rn inventory --include=*.go .` show both sides of the mismatch."
+      ]
+    },
+    {
+      "id": "deadlock",
+      "title": "All goroutines are asleep",
+      "open": [
+        "internal/orders/orders.go"
+      ],
+      "hints": [
+        "The stack trace shows `main` blocked in `wg.Wait` and the workers blocked on `results <- sum`. What is each one waiting for?",
+        "A worker only calls `Done` after its send succeeds, and nobody receives until `Wait` returns.",
+        "Start receiving before everything has finished: wait and close the channel in a goroutine of its own, and range over the channel in `Totals`."
+      ]
+    },
+    {
+      "id": "flaky-test",
+      "title": "The test that fails on Tuesdays",
+      "open": [
+        "internal/stock/stock.go",
+        "internal/stock/stock_test.go"
+      ],
+      "hints": [
+        "Run `go run .` a few times. Does the order change between runs?",
+        "`for sku, n := range totals` visits map keys in no particular order, on purpose.",
+        "Collect the keys into a slice, sort it with `sort.Strings`, then range over the slice."
+      ]
+    }
+  ]
+}

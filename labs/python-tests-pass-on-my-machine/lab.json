@@ -1,0 +1,57 @@
+{
+  "id": "python-tests-pass-on-my-machine",
+  "version": 1,
+  "track": "python",
+  "title": "Tests pass on my machine",
+  "summary": "A small shop's tests pass locally but fail in CI. Fix a path that depends on where you run from, state that leaks between tests, and money stored as floats.",
+  "level": "beginner",
+  "minutes": 20,
+  "image": "python:3.12-slim",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 512,
+  "open": [
+    "shop/cart.py",
+    "tests/test_cart.py"
+  ],
+  "steps": [
+    {
+      "id": "relative-path",
+      "title": "Works here, fails in CI",
+      "open": [
+        "shop/prices.py",
+        "ci.sh"
+      ],
+      "hints": [
+        "Run `./ci.sh` and read the traceback. Which file can't be found, and which directory is Python looking in?",
+        "`open(\"data/prices.json\")` is relative to the working directory. `cd /tmp && python -c 'import os; print(os.getcwd())'` shows what that is.",
+        "Build the path from the module's own location: `Path(__file__).resolve().parent` is the folder that holds the file."
+      ]
+    },
+    {
+      "id": "mutable-default",
+      "title": "Passes alone, fails together",
+      "open": [
+        "shop/cart.py"
+      ],
+      "hints": [
+        "Call `add_item(\"pear\")` twice in a Python shell. What does the second call return?",
+        "Look at the default value of `cart`. When is that list created?",
+        "Use `None` as the default and create a new list inside the function when `cart is None`."
+      ]
+    },
+    {
+      "id": "float-money",
+      "title": "Three apples cost 0.30000000000000004",
+      "open": [
+        "shop/prices.py",
+        "shop/cart.py"
+      ],
+      "hints": [
+        "`python -c 'import json; print(type(json.loads(\"0.10\")))'` shows what JSON numbers turn into.",
+        "`json.load` takes `parse_float`. What would `parse_float=Decimal` do?",
+        "Start the sum from `Decimal(\"0.00\")` too: `sum()` starts from the integer 0 otherwise."
+      ]
+    }
+  ]
+}
