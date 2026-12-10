@@ -1,0 +1,19 @@
+# A pod to run commands from, inside the cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toolbox
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: toolbox}
+  template:
+    metadata:
+      labels: {app: toolbox}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: toolbox
+          image: busybox:1.36-musl
+          command: ["sleep", "infinity"]

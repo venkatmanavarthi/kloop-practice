@@ -1,0 +1,41 @@
+# The api: serves its effective settings on /config.json.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: shop
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: api}
+  template:
+    metadata:
+      labels: {app: api}
+    spec:
+      containers:
+        - name: api
+          image: busybox:1.36-musl
+          command: ["sh", "-c"]
+          args:
+            - |
+              if [ "$DB_PASSWORD" != "pg-9xT4k" ]; then
+                echo "api: password authentication failed (password is ${#DB_PASSWORD} characters)" >&2; exit 1
+              fi
+              mkdir -p /www
+              printf '{"greeting": "%s", "log_level": "%s", "payments": "%s"}\n' "$GREETING" "${LOG_LEVEL:-info}" "${PAYMENTS_KEY:+configured}" > /www/config.json
+              echo "api: up, log level ${LOG_LEVEL:-info}"
+              trap 'exit 0' TERM
+              httpd -f -p 8080 -h /www & wait
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: db, key: password}
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef: {name: api-config, key: GREETING}
+          readinessProbe:
+            httpGet: {path: /config.json, port: 8080}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {memory: 32Mi}

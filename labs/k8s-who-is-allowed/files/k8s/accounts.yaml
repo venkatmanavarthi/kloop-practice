@@ -1,0 +1,28 @@
+# The identities that act on the cluster.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ci-deployer
+  namespace: shop
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: monitor
+  namespace: monitoring
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: api-config
+  namespace: shop
+stringData:
+  FEATURE_FLAGS: "new-checkout,dark-mode"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-password
+  namespace: shop
+stringData:
+  password: "pg-9xT4k"

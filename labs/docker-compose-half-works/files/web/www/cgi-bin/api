@@ -1,0 +1,5 @@
+#!/bin/sh
+# Proxies the API for the browser.
+echo "Content-Type: application/json"
+echo
+wget -q -T 3 -O - http://api:8081/items.json || echo '{"error": "api unreachable"}'

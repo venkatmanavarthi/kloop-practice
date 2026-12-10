@@ -1,0 +1,57 @@
+{
+  "id": "k8s-storage",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Storage that keeps its data",
+  "summary": "Data that outlives its pods: emptyDir versus PersistentVolumeClaims, a claim stuck Pending on a missing StorageClass, and a StatefulSet with a disk and a stable name per replica.",
+  "level": "advanced",
+  "minutes": 45,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/db.yaml"
+  ],
+  "steps": [
+    {
+      "id": "data-loss",
+      "title": "Orders vanish on restart",
+      "open": [
+        "k8s/db.yaml"
+      ],
+      "hints": [
+        "`emptyDir` is deleted with the pod. `kubectl get storageclass` shows `local-path` is the default.",
+        "Create `k8s/db-pvc.yaml`: a PersistentVolumeClaim named `db-data`, `accessModes: [\"ReadWriteOnce\"]`, `resources.requests.storage: 100Mi`.",
+        "In `k8s/db.yaml`, replace `emptyDir: {}` with `persistentVolumeClaim: {claimName: db-data}`. Apply both files."
+      ]
+    },
+    {
+      "id": "pending",
+      "title": "Stuck in Pending",
+      "open": [
+        "k8s/db-pvc.yaml",
+        "k8s/db.yaml"
+      ],
+      "hints": [
+        "The claim's events say `storageclass.storage.k8s.io \"fast-ssd\" not found`.",
+        "You can't change the class of an existing claim, and you can't delete a claim while a pod uses it. Scale the db to 0 first.",
+        "`kubectl -n shop scale deploy db --replicas=0`, `kubectl -n shop delete pvc db-data-ssd`, set `storageClassName: local-path` in `k8s/db-pvc.yaml`, then `kubectl apply -f k8s/`."
+      ]
+    },
+    {
+      "id": "statefulset",
+      "title": "Two databases, two disks",
+      "open": [
+        "k8s/db.yaml"
+      ],
+      "hints": [
+        "Delete the Deployment and the Service first: `kubectl -n shop delete deploy/db svc/db`.",
+        "The Service: same as before plus `clusterIP: None`. The StatefulSet: `serviceName: db`, `replicas: 2`, the same pod template, and no `volumes:` in it.",
+        "Add `volumeClaimTemplates:` with one claim named `data` (the name the container's `volumeMounts` uses): `storageClassName: local-path`, `ReadWriteOnce`, `100Mi`."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "k8s-jobs-and-init",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Jobs, CronJobs and init containers",
+  "summary": "Work that runs to completion: init containers that wait forever, a failed Job you can't edit, parallelism against a deadline, and running a CronJob on demand.",
+  "level": "intermediate",
+  "minutes": 35,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/web.yaml"
+  ],
+  "steps": [
+    {
+      "id": "init",
+      "title": "Stuck in Init",
+      "open": [
+        "k8s/web.yaml"
+      ],
+      "hints": [
+        "The init container keeps printing `waiting for database:5432`.",
+        "`kubectl -n shop get svc`: the database's Service is called `db`.",
+        "Change both `database` names in the init container's command to `db` and apply."
+      ]
+    },
+    {
+      "id": "job-failed",
+      "title": "The migration failed",
+      "open": [
+        "k8s/migrate.yaml"
+      ],
+      "hints": [
+        "The logs say `can't reach db-primary:5432`. There's no such Service.",
+        "Set `DB_HOST` to `db`. Applying now fails with `field is immutable`.",
+        "`kubectl -n shop delete job migrate`, then `kubectl apply -f k8s/migrate.yaml`."
+      ]
+    },
+    {
+      "id": "deadline",
+      "title": "Out of time",
+      "open": [
+        "k8s/resize.yaml"
+      ],
+      "hints": [
+        "One pod at a time: 6 × 5s is at least 30s, over the 20s deadline.",
+        "Run the batches at the same time: raise `parallelism`.",
+        "Set `parallelism: 6`, then delete the failed Job and apply the file again."
+      ]
+    },
+    {
+      "id": "cronjob",
+      "title": "Run the nightly report now",
+      "open": [
+        "k8s/report.yaml"
+      ],
+      "hints": [
+        "`kubectl -n shop create job try-1 --from=cronjob/report`, then `kubectl -n shop logs job/try-1`: `OUTPUT_DIR is not set`.",
+        "Add `env: [{name: OUTPUT_DIR, value: /tmp/reports}]` to the report container in the jobTemplate, and apply.",
+        "Then `kubectl -n shop create job report-now --from=cronjob/report`. Jobs created before the fix keep the old template."
+      ]
+    }
+  ]
+}

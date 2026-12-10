@@ -1,0 +1,70 @@
+{
+  "id": "docker-compose-half-works",
+  "version": 1,
+  "track": "docker",
+  "title": "Compose that half works",
+  "summary": "A three-service app on Docker Compose: start order versus readiness, where variables really come from, bind mounts that hide the image, and scaling a service.",
+  "level": "intermediate",
+  "minutes": 40,
+  "image": "docker:27-dind",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 1536,
+  "pidsLimit": 2048,
+  "open": [
+    "compose.yaml"
+  ],
+  "steps": [
+    {
+      "id": "readiness",
+      "title": "Started isn't ready",
+      "open": [
+        "compose.yaml",
+        "db/start.sh"
+      ],
+      "hints": [
+        "`docker compose logs api` says it can't connect: it ran before the database finished starting.",
+        "Under `db`, add a `healthcheck:` whose `test` is `[\"CMD\", \"wget\", \"-q\", \"-O\", \"/dev/null\", \"http://localhost:5432/ready\"]`, with a short `interval` and enough `retries`.",
+        "Under `api`, replace `depends_on: [db]` with `depends_on: {db: {condition: service_healthy}}`."
+      ]
+    },
+    {
+      "id": "env-precedence",
+      "title": "The password is right there",
+      "open": [
+        "compose.yaml",
+        "api.env"
+      ],
+      "hints": [
+        "The warning says `DB_PASSWORD` \"is not set. Defaulting to a blank string.\" Who is it looking in?",
+        "`${DB_PASSWORD}` is substituted from the shell or `.env`, not from `api.env`. And `environment:` beats `env_file:`.",
+        "Delete the `environment:` block from `api`: `env_file: api.env` already provides the password."
+      ]
+    },
+    {
+      "id": "bind-mount",
+      "title": "The site is gone",
+      "open": [
+        "compose.yaml"
+      ],
+      "hints": [
+        "`ls web/site` on the host: it's an empty folder Docker created for the mount.",
+        "The mount hides everything the image put in `/www`, including `cgi-bin/api`.",
+        "Remove the `volumes:` block from `web` (or mount `./web/www`, which has the real site, and make sure `cgi-bin/api` is executable)."
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "One api isn't enough",
+      "open": [
+        "compose.yaml"
+      ],
+      "hints": [
+        "The error says port 8081 is already allocated: three containers can't all bind host port 8081.",
+        "The website calls `http://api:8081`, the container port, over the Compose network. It never uses the published port.",
+        "Remove the `ports:` block from `api`."
+      ]
+    }
+  ]
+}

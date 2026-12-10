@@ -1,0 +1,69 @@
+{
+  "id": "k8s-who-is-allowed",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Who is allowed to do that",
+  "summary": "RBAC on a real cluster: a CI ServiceAccount that can't deploy, a binding to the wrong subject, a monitoring agent with cluster-admin, and access to exactly one Secret.",
+  "level": "advanced",
+  "minutes": 40,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/rbac.yaml"
+  ],
+  "steps": [
+    {
+      "id": "ci-deployer",
+      "title": "CI can't deploy",
+      "open": [
+        "k8s/rbac.yaml",
+        "k8s/app.yaml"
+      ],
+      "hints": [
+        "The error names the verb, the resource and the API group: `deployments.apps`.",
+        "A Role in namespace `shop` with `apiGroups: [\"apps\"]`, `resources: [\"deployments\"]` and verbs `get`, `list`, `watch`, `create`, `update`, `patch`.",
+        "Then a RoleBinding in `shop` with `roleRef` to that Role and a subject `{kind: ServiceAccount, name: ci-deployer, namespace: shop}`."
+      ]
+    },
+    {
+      "id": "subject",
+      "title": "Forbidden again",
+      "open": [
+        "k8s/rbac.yaml"
+      ],
+      "hints": [
+        "Look at `subjects` in the RoleBinding.",
+        "The subject's namespace is `default`: it grants access to `system:serviceaccount:default:ci-deployer`.",
+        "Set the subject's `namespace: shop` and apply."
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "title": "The monitoring agent is cluster-admin",
+      "open": [
+        "k8s/rbac.yaml"
+      ],
+      "hints": [
+        "Write a ClusterRole with `apiGroups: [\"\"]`, `resources: [\"pods\", \"nodes\"]`, `verbs: [\"get\", \"list\", \"watch\"]`, and a ClusterRoleBinding to the `monitor` ServiceAccount in `monitoring`.",
+        "Removing `monitor-admin` from the file and applying leaves it in the cluster.",
+        "`kubectl delete clusterrolebinding monitor-admin`."
+      ]
+    },
+    {
+      "id": "one-secret",
+      "title": "One Secret, not all of them",
+      "open": [
+        "k8s/rbac.yaml"
+      ],
+      "hints": [
+        "Subjects can be groups: `{kind: Group, name: shop-devs, apiGroup: rbac.authorization.k8s.io}`.",
+        "A Role rule with `resources: [\"secrets\"]`, `resourceNames: [\"api-config\"]`, `verbs: [\"get\"]`.",
+        "No `list` or `watch`: those can't be limited by name."
+      ]
+    }
+  ]
+}

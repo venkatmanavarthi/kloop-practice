@@ -1,0 +1,68 @@
+{
+  "id": "python-async-that-isnt",
+  "version": 1,
+  "track": "python",
+  "title": "Async that isn't",
+  "summary": "Why an asyncio service is slow or stuck: a blocking call in the event loop, awaits run one by one, fire-and-forget tasks, and a retry loop that swallows cancellation.",
+  "level": "advanced",
+  "minutes": 30,
+  "image": "python:3.12-slim",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 512,
+  "open": [
+    "shop/prices.py",
+    "try.py"
+  ],
+  "steps": [
+    {
+      "id": "blocking",
+      "title": "One slow call freezes everything",
+      "open": [
+        "shop/prices.py",
+        "shop/legacy_sdk.py"
+      ],
+      "hints": [
+        "`legacy_sdk.get_price` calls `time.sleep`: it holds the event loop's only thread.",
+        "Run the blocking call in a worker thread and await it.",
+        "`return await asyncio.to_thread(legacy_sdk.get_price, sku)`."
+      ]
+    },
+    {
+      "id": "sequential",
+      "title": "Awaited one at a time",
+      "open": [
+        "shop/prices.py"
+      ],
+      "hints": [
+        "Each loop iteration waits for its price before starting the next.",
+        "Create all the coroutines first, then wait for all of them together.",
+        "`return list(await asyncio.gather(*(price(s) for s in skus)))`."
+      ]
+    },
+    {
+      "id": "fire-and-forget",
+      "title": "Orders that weren't saved",
+      "open": [
+        "shop/orders.py"
+      ],
+      "hints": [
+        "Nothing awaits the tasks `create_task` returns.",
+        "`async with asyncio.TaskGroup() as tg:` waits for every task created in it before the block ends.",
+        "Inside the TaskGroup: `tg.create_task(save(order, db))` for each order."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "The timeout that never fires",
+      "open": [
+        "shop/supplier.py"
+      ],
+      "hints": [
+        "`except BaseException` catches `CancelledError` too, and the loop just retries.",
+        "Only retry real errors: those are `Exception` subclasses.",
+        "Change `except BaseException:` to `except Exception:`."
+      ]
+    }
+  ]
+}

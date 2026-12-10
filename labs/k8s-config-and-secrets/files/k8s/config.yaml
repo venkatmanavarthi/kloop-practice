@@ -1,0 +1,8 @@
+# The api's settings.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: shop
+data:
+  GREETING: "Hello from the shop"

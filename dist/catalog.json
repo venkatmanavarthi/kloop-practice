@@ -2,6 +2,33 @@
   "format": 1,
   "labs": [
     {
+      "id": "docker-builds-slow-and-leaky",
+      "version": 1,
+      "track": "docker",
+      "title": "Builds that are slow and leaky",
+      "path": "labs/docker-builds-slow-and-leaky.json",
+      "sha256": "8609e483e56f0b65b8668c13875393bfac8a8df7d927b9292a030624bd5c7df7",
+      "size": 19466
+    },
+    {
+      "id": "docker-compose-half-works",
+      "version": 1,
+      "track": "docker",
+      "title": "Compose that half works",
+      "path": "labs/docker-compose-half-works.json",
+      "sha256": "0e4051d97b68bc0fbb0a0886fb9d68819677438fcedaf22d7a0328a26514b3d6",
+      "size": 19867
+    },
+    {
+      "id": "docker-container-ate-the-host",
+      "version": 1,
+      "track": "docker",
+      "title": "The container that ate the host",
+      "path": "labs/docker-container-ate-the-host.json",
+      "sha256": "985b74124aeb9b159f2b274002dbe7d4fda9bf602c007c9bdc4e402d2223fe7f",
+      "size": 17174
+    },
+    {
       "id": "docker-containers-wont-stay-up",
       "version": 1,
       "track": "docker",
@@ -20,6 +47,24 @@
       "size": 15502
     },
     {
+      "id": "docker-locked-down",
+      "version": 1,
+      "track": "docker",
+      "title": "Locked down",
+      "path": "labs/docker-locked-down.json",
+      "sha256": "39014348f2a9be4f8c9ca40e86e4b8de11824580a7b9295362fa2690b3f3b56c",
+      "size": 18162
+    },
+    {
+      "id": "go-concurrency-bugs",
+      "version": 1,
+      "track": "go",
+      "title": "Races, leaks and lost deadlines",
+      "path": "labs/go-concurrency-bugs.json",
+      "sha256": "1fd87f73efa6546987d2b488d337aeb1e043c6ed838f82bd1c68d63c1f49655a",
+      "size": 20020
+    },
+    {
       "id": "go-inventory-wont-build",
       "version": 1,
       "track": "go",
@@ -27,6 +72,33 @@
       "path": "labs/go-inventory-wont-build.json",
       "sha256": "1e4811d98671d8b47d8e102b0a4e2a4ef62d31a9d60e0365d621d98ff3eaf067",
       "size": 13082
+    },
+    {
+      "id": "go-service-under-load",
+      "version": 1,
+      "track": "go",
+      "title": "A service under load",
+      "path": "labs/go-service-under-load.json",
+      "sha256": "ca3f7f548950e6c28ea5c6f8aa77f9f90cbe5fc909ba692cb00b2e77f0548e8c",
+      "size": 19965
+    },
+    {
+      "id": "k8s-config-and-secrets",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Config and Secrets",
+      "path": "labs/k8s-config-and-secrets.json",
+      "sha256": "0b408bb236c640197805a08c06c3559c888da661b32f0fc7fb71c5856c5a1db3",
+      "size": 26518
+    },
+    {
+      "id": "k8s-jobs-and-init",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Jobs, CronJobs and init containers",
+      "path": "labs/k8s-jobs-and-init.json",
+      "sha256": "78950ba51f58f920914e079530b1b03956a2fabcefc373a687b797a9953d7219",
+      "size": 29218
     },
     {
       "id": "k8s-pods-that-wont-run",
@@ -38,6 +110,24 @@
       "size": 25953
     },
     {
+      "id": "k8s-rollouts",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Rollouts that go wrong",
+      "path": "labs/k8s-rollouts.json",
+      "sha256": "aa0f01831bb85700460dbb8ad8cefa55a4a53fec9fbea344e3e94ca8070ac8e9",
+      "size": 32582
+    },
+    {
+      "id": "k8s-scheduling-and-limits",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Scheduling and limits",
+      "path": "labs/k8s-scheduling-and-limits.json",
+      "sha256": "8304f4b2593a3222e8e03b3afaa0042268cd277f5d91089542ab6868852f1e69",
+      "size": 24690
+    },
+    {
       "id": "k8s-service-gets-no-traffic",
       "version": 1,
       "track": "kubernetes",
@@ -47,6 +137,24 @@
       "size": 27650
     },
     {
+      "id": "k8s-storage",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Storage that keeps its data",
+      "path": "labs/k8s-storage.json",
+      "sha256": "cf44f3f0e1d11481ab528f141cc4a0b8001585dc58b3402377d97f2c8989c11e",
+      "size": 26087
+    },
+    {
+      "id": "k8s-who-is-allowed",
+      "version": 1,
+      "track": "kubernetes",
+      "title": "Who is allowed to do that",
+      "path": "labs/k8s-who-is-allowed.json",
+      "sha256": "06e082936a82cfc80200468f38ffde38ef5e27eafc52d575cf7f1f4d6703e9d2",
+      "size": 32339
+    },
+    {
       "id": "python-app-wont-start",
       "version": 1,
       "track": "python",
@@ -54,6 +162,24 @@
       "path": "labs/python-app-wont-start.json",
       "sha256": "8e4dbd20834d734492a02ab0905e5486ca15b58da610f1e04a4d7a30184e9ae7",
       "size": 7880
+    },
+    {
+      "id": "python-async-that-isnt",
+      "version": 1,
+      "track": "python",
+      "title": "Async that isn't",
+      "path": "labs/python-async-that-isnt.json",
+      "sha256": "e52ccf5f1f79237766b0878b7e18ccd0dd3cdd41982fba08c5d6eabc228f73c2",
+      "size": 17842
+    },
+    {
+      "id": "python-dependency-hell",
+      "version": 1,
+      "track": "python",
+      "title": "Dependency hell",
+      "path": "labs/python-dependency-hell.json",
+      "sha256": "153381629d5cacba534db195d48d47ce8dcb5fea9b1d18f3c36b45d76e718dfe",
+      "size": 10730
     },
     {
       "id": "python-tests-pass-on-my-machine",

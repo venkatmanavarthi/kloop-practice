@@ -1,0 +1,3 @@
+set -e
+cd "$LAB_DIR"
+go build ./... && go vet ./...

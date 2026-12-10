@@ -1,0 +1,66 @@
+{
+  "id": "go-concurrency-bugs",
+  "version": 1,
+  "track": "go",
+  "title": "Races, leaks and lost deadlines",
+  "summary": "The four concurrency bugs every Go service meets: a data race, leaked goroutines, a context nobody honours, and a WaitGroup that stops waiting too soon.",
+  "level": "intermediate",
+  "minutes": 40,
+  "image": "golang:1.24-bookworm",
+  "workdir": "/lab",
+  "shell": "bash",
+  "memoryMb": 1536,
+  "open": [
+    "internal/stats/stats.go"
+  ],
+  "steps": [
+    {
+      "id": "race",
+      "title": "Concurrent map writes",
+      "open": [
+        "internal/stats/stats.go"
+      ],
+      "hints": [
+        "The race report shows two goroutines in `Counter.Hit` touching the map at once.",
+        "Guard the map with a `sync.Mutex` field on `Counter`.",
+        "Lock and `defer` unlock in both `Hit` and `Get`: reads race with writes too."
+      ]
+    },
+    {
+      "id": "leak",
+      "title": "Goroutines that never end",
+      "open": [
+        "internal/search/search.go"
+      ],
+      "hints": [
+        "After `First` returns, nobody receives from `results`. The later backends block forever on `results <- r`.",
+        "Give the channel room for every answer, so a send never has to wait for a receiver.",
+        "`results := make(chan string, len(backends))`."
+      ]
+    },
+    {
+      "id": "context",
+      "title": "The deadline nobody honours",
+      "open": [
+        "internal/quote/quote.go"
+      ],
+      "hints": [
+        "`ctx` is passed in, but never used.",
+        "Build the request with `http.NewRequestWithContext(ctx, http.MethodGet, url, nil)`.",
+        "Then send it with `http.DefaultClient.Do(req)` instead of `http.Get`. The error it returns wraps `context.DeadlineExceeded`."
+      ]
+    },
+    {
+      "id": "waitgroup",
+      "title": "Some prices go missing",
+      "open": [
+        "internal/batch/batch.go"
+      ],
+      "hints": [
+        "If `Wait` runs before any goroutine has started, the counter is still 0.",
+        "`wg.Add(1)` belongs in the loop, before `go`.",
+        "Move `wg.Add(1)` out of the goroutine, just above `go func() {`."
+      ]
+    }
+  ]
+}

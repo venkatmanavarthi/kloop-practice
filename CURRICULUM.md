@@ -12,45 +12,50 @@ Every lab is built the same way:
 - **Checks prove behaviour.** Checks run the system and reject shortcuts (deleting the deny-all,
   `STOPSIGNAL SIGKILL`, hard-coding an IP).
 
-Status: ✅ written and verified · 🔜 next
+Every lab below is written and verified against a real environment.
 
 ## Docker
 
-| | Lab | Level | Covers |
-| --- | --- | --- | --- |
-| ✅ | An image you'd ship | Intermediate | build context and `.dockerignore`, layer size, PID 1 and signals, non-root users |
-| ✅ | Containers that won't stay up | Intermediate | listen addresses and published ports, restart loops, user-defined networks and DNS, volumes |
-| 🔜 | Builds that take forever | Intermediate | layer cache order, cache busting, multi-stage builds, BuildKit cache mounts |
-| 🔜 | Compose that half works | Intermediate | `depends_on` vs readiness, healthchecks, env files and precedence, profiles |
-| 🔜 | The container that ate the host | Advanced | memory limits and OOM kills, CPU throttling, log growth, `docker system df` and pruning |
-| 🔜 | Locked down | Advanced | read-only root filesystems, dropped capabilities, seccomp, secrets that leak into layers |
+| Lab | Level | Covers |
+| --- | --- | --- |
+| An image you'd ship | Intermediate | build context and `.dockerignore`, image size, PID 1 and signals, non-root users |
+| Containers that won't stay up | Intermediate | listen addresses and published ports, restart loops, user-defined networks and DNS, volumes |
+| Compose that half works | Intermediate | `depends_on` vs readiness and healthchecks, variable precedence, bind mounts that hide the image, scaling |
+| Builds that are slow and leaky | Advanced | layer cache order, cache-busting build args, multi-stage builds, secrets leaked into layers |
+| The container that ate the host | Advanced | memory limits and OOM kills, CPU throttling, log rotation, pruning without losing data |
+| Locked down | Advanced | read-only root, dropped capabilities, secrets as files, admin ports off the network |
 
 ## Kubernetes
 
-| | Lab | Level | Covers |
-| --- | --- | --- | --- |
-| ✅ | Pods that won't run | Intermediate | ImagePullBackOff, CrashLoopBackOff, Pending and requests, readiness probes |
-| ✅ | The Service that gets no traffic | Advanced | selectors and endpoints, targetPort, DNS across namespaces, stale env, NetworkPolicy |
-| 🔜 | Rollouts that go wrong | Intermediate | stuck rollouts, `maxUnavailable` and `maxSurge`, rollback, liveness probes that kill healthy pods |
-| 🔜 | Config and secrets | Intermediate | ConfigMap volumes vs env, Secret encoding, immutable config, projected volumes |
-| 🔜 | Storage that won't bind | Advanced | PVC Pending, StorageClasses, access modes, StatefulSet volume claims |
-| 🔜 | Who's allowed to do that | Advanced | ServiceAccounts, Roles and RoleBindings, `kubectl auth can-i`, least privilege |
-| 🔜 | Nodes under pressure | Advanced | limits and OOMKilled, QoS classes, evictions, taints, tolerations and affinity |
-| 🔜 | Jobs, CronJobs and init containers | Intermediate | backoffLimit, completions, concurrency policy, init ordering |
+| Lab | Level | Covers |
+| --- | --- | --- |
+| Pods that won't run | Intermediate | ImagePullBackOff, CrashLoopBackOff, Pending and requests, readiness probes |
+| Rollouts that go wrong | Intermediate | liveness vs startup probes, zero-downtime rolling updates and preStop, rollback |
+| Config and Secrets | Intermediate | base64 and invisible bytes, env read once at start, namespace-bound Secrets, envFrom names |
+| Jobs, CronJobs and init containers | Intermediate | init containers, backoffLimit and immutable Jobs, parallelism vs deadlines, running a CronJob now |
+| The Service that gets no traffic | Advanced | selectors and endpoints, targetPort, DNS across namespaces, NetworkPolicy |
+| Storage that keeps its data | Advanced | emptyDir vs PVCs, StorageClasses and Pending claims, StatefulSets and headless Services |
+| Who is allowed to do that | Advanced | Roles and bindings, ServiceAccount subjects, least privilege, resourceNames |
+| Scheduling and limits | Advanced | OOMKilled, ResourceQuota, taints and tolerations, node selectors |
 
 ## Go
 
-| | Lab | Level | Covers |
-| --- | --- | --- | --- |
-| ✅ | The inventory service won't build | Beginner | module paths, goroutine deadlocks, map iteration order |
-| 🔜 | Races and leaks | Intermediate | the race detector, mutexes vs channels, goroutine leaks, context cancellation |
-| 🔜 | A service under load | Advanced | HTTP timeouts, connection reuse, pprof, graceful shutdown |
+| Lab | Level | Covers |
+| --- | --- | --- |
+| The inventory service won't build | Beginner | module paths, goroutine deadlocks, map iteration order |
+| Races, leaks and lost deadlines | Intermediate | the race detector, goroutine leaks, context cancellation, WaitGroup misuse |
+| A service under load | Advanced | server timeouts, connection reuse, client timeouts, graceful shutdown |
 
 ## Python
 
-| | Lab | Level | Covers |
-| --- | --- | --- | --- |
-| ✅ | The app that won't start | Beginner | virtualenvs, shadowed modules, CRLF and the executable bit |
-| ✅ | Tests pass on my machine | Beginner | working-directory paths, mutable defaults, Decimal for money |
-| 🔜 | Dependency hell | Intermediate | pinning, lock files, conflicting requirements, `pip check` |
-| 🔜 | Async that isn't | Advanced | blocking calls in the event loop, gather vs sequential awaits, cancellation |
+| Lab | Level | Covers |
+| --- | --- | --- |
+| The app that won't start | Beginner | virtualenvs, shadowed modules, the executable bit |
+| Tests pass on my machine | Beginner | working-directory paths, mutable defaults, Decimal for money |
+| Dependency hell | Intermediate | resolver conflicts, unpinned major versions, undeclared transitive imports |
+| Async that isn't | Advanced | blocking the event loop, sequential awaits, fire-and-forget tasks, swallowed cancellation |
+
+## Next
+
+Candidates for later: Docker registries and multi-arch builds; Kubernetes Ingress, HPA, PodDisruptionBudgets
+and Helm; Go profiling with pprof; Python packaging and memory profiling.

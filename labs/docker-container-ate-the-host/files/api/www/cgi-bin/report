@@ -1,0 +1,7 @@
+#!/bin/sh
+# Builds the daily report: a little CPU work per request.
+i=0; total=0
+while [ "$i" -lt 40000 ]; do total=$(( (total + i * 7) % 1000003 )); i=$((i + 1)); done
+echo "Content-Type: application/json"
+echo
+echo "{\"report\": $total}"

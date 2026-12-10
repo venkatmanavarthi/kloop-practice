@@ -1,0 +1,71 @@
+{
+  "id": "docker-locked-down",
+  "version": 1,
+  "track": "docker",
+  "title": "Locked down",
+  "summary": "Bring a container up to a production security policy without breaking it: read-only root, minimal capabilities, secrets as files, and admin ports off the network.",
+  "level": "advanced",
+  "minutes": 35,
+  "image": "docker:27-dind",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 1024,
+  "pidsLimit": 1024,
+  "open": [
+    "run.sh",
+    "POLICY.md"
+  ],
+  "steps": [
+    {
+      "id": "read-only",
+      "title": "Read-only root",
+      "open": [
+        "run.sh",
+        "app/entrypoint.sh"
+      ],
+      "hints": [
+        "The log says `Read-only file system` for the first path the entrypoint writes to.",
+        "The entrypoint writes to `/var/cache/shop` and `/tmp`.",
+        "Add `--tmpfs /tmp --tmpfs /var/cache/shop` next to `--read-only`."
+      ]
+    },
+    {
+      "id": "capabilities",
+      "title": "Only the capabilities it needs",
+      "open": [
+        "run.sh",
+        "app/entrypoint.sh"
+      ],
+      "hints": [
+        "`chown: Operation not permitted` is the `CHOWN` capability.",
+        "Then `su: can't set groups`: switching user needs `SETGID`, and `SETUID`.",
+        "`--cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID`. (Even better, long term: an image that starts as the app user and needs none.)"
+      ]
+    },
+    {
+      "id": "secret",
+      "title": "The password in plain sight",
+      "open": [
+        "run.sh"
+      ],
+      "hints": [
+        "Replace `-e DB_PASSWORD=…` entirely: an environment variable is what's being flagged.",
+        "Bind-mount the file: `-v \"$PWD/secrets/db_password:/run/secrets/db_password:ro\"`.",
+        "And tell the app where it is: `-e DB_PASSWORD_FILE=/run/secrets/db_password`."
+      ]
+    },
+    {
+      "id": "admin-port",
+      "title": "The admin pages, open to everyone",
+      "open": [
+        "run.sh"
+      ],
+      "hints": [
+        "`docker port shop` shows `9000/tcp -> 0.0.0.0:9000`: every interface.",
+        "The host part of `-p` comes first: `-p <host-ip>:<host-port>:<container-port>`.",
+        "Change it to `-p 127.0.0.1:9000:9000`."
+      ]
+    }
+  ]
+}

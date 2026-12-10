@@ -1,0 +1,56 @@
+{
+  "id": "k8s-rollouts",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Rollouts that go wrong",
+  "summary": "Deploying without breaking things: liveness probes that kill starting pods, deploys that drop traffic, and rolling back a bad release for real.",
+  "level": "intermediate",
+  "minutes": 40,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/api.yaml"
+  ],
+  "steps": [
+    {
+      "id": "liveness",
+      "title": "Killed while starting",
+      "open": [
+        "k8s/api.yaml"
+      ],
+      "hints": [
+        "The events say `Liveness probe failed … will be restarted`. The api needs about 8 seconds; the probe gives it 4.",
+        "Keep the tight liveness probe for running pods, and give start-up its own allowance.",
+        "Add a `startupProbe` on `/healthz` port 8080 with `periodSeconds: 2` and `failureThreshold: 15` (up to 30s to start)."
+      ]
+    },
+    {
+      "id": "zero-downtime",
+      "title": "Every deploy is an outage",
+      "open": [
+        "k8s/api.yaml"
+      ],
+      "hints": [
+        "`Recreate` means a window with no pods at all.",
+        "Use `strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}`: a new pod must be Ready before an old one goes.",
+        "If a few calls still fail, they're hitting pods that are shutting down. Add `lifecycle: {preStop: {exec: {command: [\"sleep\", \"3\"]}}}` to the container."
+      ]
+    },
+    {
+      "id": "rollback",
+      "title": "A bad release",
+      "open": [
+        "k8s/api.yaml"
+      ],
+      "hints": [
+        "`kubectl -n shop logs` on the new pod: `CATALOG_PATH is not set`.",
+        "`kubectl -n shop rollout undo deploy/api`, then `rollout status`.",
+        "Set `VERSION` back to `\"1.4.0\"` in `k8s/api.yaml`. `kubectl diff -f k8s/api.yaml` should show nothing to change."
+      ]
+    }
+  ]
+}

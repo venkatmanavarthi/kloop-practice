@@ -1,0 +1,69 @@
+{
+  "id": "k8s-scheduling-and-limits",
+  "version": 1,
+  "track": "kubernetes",
+  "title": "Scheduling and limits",
+  "summary": "Where pods run and what they may use: OOMKilled containers, a ResourceQuota that silently blocks pods, taints and tolerations, and node selectors.",
+  "level": "advanced",
+  "minutes": 40,
+  "image": "rancher/k3s:v1.31.4-k3s1",
+  "workdir": "/lab",
+  "shell": "sh",
+  "privileged": true,
+  "memoryMb": 2048,
+  "pidsLimit": 4096,
+  "open": [
+    "k8s/worker.yaml"
+  ],
+  "steps": [
+    {
+      "id": "oom",
+      "title": "OOMKilled",
+      "open": [
+        "k8s/worker.yaml"
+      ],
+      "hints": [
+        "Last State says `Terminated`, reason `OOMKilled`, exit code 137.",
+        "Each batch puts 48 MB in `/dev/shm`, and that counts against the container's memory.",
+        "Set the request and limit to `128Mi`."
+      ]
+    },
+    {
+      "id": "quota",
+      "title": "A Deployment with no pods",
+      "open": [
+        "k8s/report.yaml",
+        "k8s/quota.yaml"
+      ],
+      "hints": [
+        "The ReplicaSet's events say `failed quota: shop-quota: must specify limits.memory, requests.cpu, requests.memory`.",
+        "Every container needs those three, under `resources:`.",
+        "Add `resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {memory: 32Mi}}` to the report container and apply."
+      ]
+    },
+    {
+      "id": "taint",
+      "title": "Reserved for batch work",
+      "open": [
+        "k8s/report.yaml"
+      ],
+      "hints": [
+        "The scheduler says the node had an untolerated taint `{dedicated: batch}`.",
+        "Tolerations go in the pod spec, next to `containers:`.",
+        "Add `tolerations: [{key: dedicated, operator: Equal, value: batch, effect: NoSchedule}]` and apply."
+      ]
+    },
+    {
+      "id": "node-selector",
+      "title": "Only on SSD nodes",
+      "open": [
+        "k8s/report.yaml"
+      ],
+      "hints": [
+        "The scheduler says the node didn't match the pod's node affinity/selector.",
+        "`kubectl get nodes --show-labels`: there's no `disktype` label.",
+        "`kubectl label node <node-name> disktype=ssd` (`kubectl get nodes` for the name)."
+      ]
+    }
+  ]
+}

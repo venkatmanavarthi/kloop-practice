@@ -1,0 +1,8 @@
+# Owned by the payments team.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: payments-key
+  namespace: payments
+stringData:
+  key: "pk_test_51Hx9shop"
